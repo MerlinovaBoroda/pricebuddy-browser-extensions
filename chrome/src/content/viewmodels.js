@@ -6,8 +6,10 @@
 // same object is exported for Node so `test/viewmodels.test.js` can assert on it.
 
 (function (root) {
+  const { t, plural } = root.PBI18n || require('../i18n.js');
+
   // ---------------------------------------------------------------------------
-  // Theme — CSS custom properties, lifted verbatim from the Claude Design doc so
+  // Theme — CSS custom properties, lifted verbatim from the design so
   // the panel renders identically in light and dark.
   // ---------------------------------------------------------------------------
 
@@ -181,6 +183,11 @@
     if (amount === null || amount === undefined || amount === '' || Number.isNaN(Number(amount))) {
       return '—';
     }
+    // Hryvnia goes after the number: "4 999,00 ₴".
+    if (String(currency || '').toUpperCase() === 'UAH') {
+      const digits = decimals === undefined ? 2 : decimals;
+      return `${Number(amount).toLocaleString('uk-UA', { minimumFractionDigits: digits, maximumFractionDigits: digits })}\u00a0₴`;
+    }
     const symbol = CURRENCY_SYMBOL[String(currency || '').toUpperCase()] || '';
     const value = Number(amount);
     const d = decimals === undefined ? 2 : decimals;
@@ -228,17 +235,17 @@
     }
     const days = Math.floor((end - start) / 86400000);
     if (days < 1) {
-      return 'tracked today';
+      return t('tracked today');
     }
     if (days < 30) {
-      return `tracked ${days} day${days === 1 ? '' : 's'}`;
+      return plural(days, 'tracked {n} day', 'tracked {n} days');
     }
     const months = Math.round(days / 30);
     if (months < 12) {
-      return `tracked ${months} mo${months === 1 ? '' : 's'}`;
+      return plural(months, 'tracked {n} mo', 'tracked {n} mos');
     }
     const years = (days / 365).toFixed(days % 365 === 0 ? 0 : 1);
-    return `tracked ${years} yr${Number(years) === 1 ? '' : 's'}`;
+    return plural(years, 'tracked {n} yr', 'tracked {n} yrs');
   }
 
   // ---------------------------------------------------------------------------
@@ -295,7 +302,7 @@
     const lowConfidence = !!(deal && deal.lowConfidence);
 
     if (deal && deal.isAllTimeLow) {
-      return { tone: 'good', icon: '★', text: 'All-time low — great time to buy', lowConfidence };
+      return { tone: 'good', icon: '★', text: t('All-time low — great time to buy'), lowConfidence };
     }
 
     const tone = dealVerdictTone(deal);
@@ -303,9 +310,10 @@
       // Some backend verdicts already contain an em-dash ("Wait — it's expensive
       // right now"); appending another clause with one reads as a run-on.
       const joiner = /[—–]/.test(deal.verdict) ? ' · ' : ' — ';
+      const verdict = t(deal.verdict);
       const text = cheaperThan != null
-        ? `${deal.verdict}${joiner}cheaper than ${cheaperThan}% of the year`
-        : deal.verdict;
+        ? t('{verdict}{joiner}cheaper than {n}% of the year', { verdict, joiner, n: cheaperThan })
+        : verdict;
       return { tone, icon: tone === 'good' ? '✓' : '⌾', text, lowConfidence };
     }
 
@@ -314,7 +322,7 @@
       return {
         tone: good ? 'good' : 'warn',
         icon: good ? '✓' : '⌾',
-        text: `Cheaper than ${cheaperThan}% of the year`,
+        text: t('Cheaper than {n}% of the year', { n: cheaperThan }),
         lowConfidence,
       };
     }
@@ -372,10 +380,10 @@
 
     rows.forEach((r) => {
       r.isBest = !!best && r === best;
-      const t = trendDirection(r.trend);
-      r.dirGlyph = t.glyph;
-      r.dirColor = t.color;
-      r.badge = r.isBest ? 'BEST' : (r.isHere ? 'HERE' : null);
+      const direction = trendDirection(r.trend);
+      r.dirGlyph = direction.glyph;
+      r.dirColor = direction.color;
+      r.badge = r.isBest ? t('BEST') : (r.isHere ? t('HERE') : null);
     });
 
     const saving = here && best && here.price != null && best.price != null && here.price > best.price
@@ -440,14 +448,26 @@
     const lowConfidence = !!(deal && deal.lowConfidence);
     let verdict;
     if (cheaperElsewhere) {
-      const dealPhrase = deal && deal.verdict ? deal.verdict : 'Decent price';
+      const dealPhrase = t(deal && deal.verdict ? deal.verdict : 'Decent price');
       verdict = {
         mode: 'switch',
         icon: '→',
-        headline: `Cheaper at ${best.store}`,
-        detail: `${dealPhrase} on ${here.store}, but you'll save ${money(saving, cur, 0, loc)} buying from ${best.store}.`,
-        cta: best.url ? { label: `Open ${best.store} · ${money(best.price, cur, 0, loc)}`, url: best.url } : null,
+        headline: t('Cheaper at {store}', { store: best.store }),
+        detail: t("{verdict} on {here}, but you'll save {saving} buying from {best}.", {
+          verdict: dealPhrase, here: here.store, saving: money(saving, cur, 0, loc), best: best.store,
+        }),
+        cta: best.url ? { label: t('Open {store} · {price}', { store: best.store, price: money(best.price, cur, 0, loc) }), url: best.url } : null,
         lowConfidence,
+      };
+    } else if ((here || best) && deal && deal.verdictKey === 'unknown') {
+      // A product without price history. "Not a low price" would be a guess.
+      verdict = {
+        mode: 'buy',
+        icon: '⌾',
+        headline: t('Not enough data yet'),
+        detail: t('{store} has the best price right now.', { store: (here || best).store }),
+        cta: null,
+        lowConfidence: false,
       };
     } else if (here || best) {
       const focus = here || best;
@@ -459,15 +479,19 @@
         mode: 'buy',
         icon: goodTiming ? '✓' : '⌾',
         headline: allTimeLow
-          ? 'All-time low — buy now'
-          : (goodTiming ? 'Good time to buy here' : 'Cheapest here, but not a low price'),
+          ? t('All-time low — buy now')
+          : (goodTiming ? t('Good time to buy here') : t('Cheapest here, but not a low price')),
         // "has the best price right now" is about stores; the percentile is about
         // time. Saying both in one breath reads as a contradiction when the
         // percentile is low ("best price right now — cheaper than 0% of the
         // year"), so the cautious case gets its own phrasing.
         detail: goodTiming
-          ? `${focus.store} has the best price right now${pct != null ? ` — cheaper than ${pct}% of the year.` : '.'}`
-          : `${focus.store} is your cheapest store for this${pct != null ? `, but the price beats only ${pct}% of the year.` : ', but the price is high right now.'}`,
+          ? (pct != null
+            ? t('{store} has the best price right now — cheaper than {n}% of the year.', { store: focus.store, n: pct })
+            : t('{store} has the best price right now.', { store: focus.store }))
+          : (pct != null
+            ? t('{store} is your cheapest store for this, but the price beats only {n}% of the year.', { store: focus.store, n: pct })
+            : t('{store} is your cheapest store for this, but the price is high right now.', { store: focus.store })),
         cta: null,
         lowConfidence,
       };
@@ -537,12 +561,12 @@
       pill = {
         tone: 'good',
         icon: '⌕',
-        text: count > 0 ? `${count} store${count === 1 ? '' : 's'} found` : 'store found',
+        text: count > 0 ? plural(count, '{n} store found', '{n} stores found') : t('store found'),
       };
     } else if (stores) {
-      pill = { tone: 'neutral', icon: '+', text: 'new store' };
+      pill = { tone: 'neutral', icon: '+', text: t('new store') };
     } else {
-      pill = { tone: 'neutral', icon: '?', text: 'store unknown' };
+      pill = { tone: 'neutral', icon: '?', text: t('store unknown') };
     }
     return { count, found, pill };
   }
@@ -560,17 +584,17 @@
       : null;
 
     let priceSource = null;
-    let priceSub = 'tune selectors to detect a price';
+    let priceSub = t('tune selectors to detect a price');
     if (liveLabel) {
       priceSource = 'live';
-      priceSub = 'detected on this page';
+      priceSub = t('detected on this page');
     } else if (storedLabel) {
       priceSource = 'stored';
       priceSub = pending
-        ? 'last checked · reading the live price…'
-        : "last checked · couldn't read it live";
+        ? t('last checked · reading the live price…')
+        : t("last checked · couldn't read it live");
     } else if (pending) {
-      priceSub = 'reading this page…';
+      priceSub = t('reading this page…');
     }
 
     return {
@@ -617,7 +641,7 @@
       .filter((p) => p && p.id != null)
       .map((p) => ({
         id: p.id,
-        title: (p.title && String(p.title).trim()) || `Product #${p.id}`,
+        title: (p.title && String(p.title).trim()) || t('Product #{id}', { id: p.id }),
         image: p.image || null,
       }));
   }

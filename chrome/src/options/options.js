@@ -1,4 +1,5 @@
 const SETTINGS_KEY = 'pricebuddy.settings';
+const { t, loadLanguage, setLanguage, LANGUAGE_KEY } = self.PBI18n;
 
 const apiUrlInput = document.getElementById('apiUrl');
 const tokenInput = document.getElementById('token');
@@ -24,19 +25,19 @@ function apiUrlError(apiUrl) {
   try {
     parsed = new URL(apiUrl);
   } catch {
-    return 'Enter a full URL, e.g. https://price-buddy.example.com';
+    return t('Enter a full URL, e.g. https://price-buddy.example.com');
   }
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-    return 'The API URL must start with http:// or https://';
+    return t('The API URL must start with http:// or https://');
   }
   if (/\/api$/i.test(parsed.pathname)) {
-    return 'Drop the trailing /api — enter just the base URL of your instance.';
+    return t('Drop the trailing /api — enter just the base URL of your instance.');
   }
   return null;
 }
 
 async function load() {
-  const stored = await chrome.storage.sync.get(SETTINGS_KEY);
+  const stored = await chrome.storage.local.get(SETTINGS_KEY);
   const settings = stored[SETTINGS_KEY] || { apiUrl: '', token: '' };
   apiUrlInput.value = settings.apiUrl || '';
   tokenInput.value = settings.token || '';
@@ -77,7 +78,7 @@ async function requestHostPermission(apiUrl) {
 
 function validate(settings) {
   if (!settings.apiUrl || !settings.token) {
-    return 'Both an API URL and a token are required.';
+    return t('Both an API URL and a token are required.');
   }
   return apiUrlError(settings.apiUrl);
 }
@@ -94,14 +95,14 @@ async function save() {
   // before it.
   if (!(await requestHostPermission(settings.apiUrl))) {
     showStatus(
-      `Access to ${settings.apiUrl} was declined. The extension can't reach your instance without it — press Save to try again.`,
+      t("Access to {url} was declined. The extension can't reach your instance without it — press Save to try again.", { url: settings.apiUrl }),
       'error',
     );
     return false;
   }
 
-  await chrome.storage.sync.set({ [SETTINGS_KEY]: settings });
-  showStatus('Saved.', 'success');
+  await chrome.storage.local.set({ [SETTINGS_KEY]: settings });
+  showStatus(t('Saved.'), 'success');
   return true;
 }
 
@@ -120,15 +121,15 @@ function sendMessage(message) {
 async function test() {
   const settings = readForm();
   if (!settings.apiUrl || !settings.token) {
-    showStatus('Enter an API URL and token first.', 'error');
+    showStatus(t('Both an API URL and a token are required.'), 'error');
     return;
   }
-  showStatus('Testing…', 'info');
+  showStatus(t('Testing…'), 'info');
   const res = await sendMessage({ type: 'pb:test-connection', settings });
   if (res.ok) {
-    showStatus(`Connected as ${res.data.name} (${res.data.email}).`, 'success');
+    showStatus(t('Connected as {name} ({email}).', { name: res.data.name, email: res.data.email }), 'success');
   } else {
-    showStatus(`Failed: ${res.error}`, 'error');
+    showStatus(t('Failed: {error}', { error: res.error }), 'error');
   }
 }
 
@@ -139,4 +140,24 @@ document.getElementById('test').addEventListener('click', async () => {
   }
 });
 
+// The page holds the English texts; each element with data-i18n shows its translation.
+const languageSelect = document.getElementById('language');
+const translated = [...document.querySelectorAll('[data-i18n]')].map((node) => [node, node.textContent.replace(/\s+/g, ' ').trim()]);
+
+function showLanguage(language) {
+  document.documentElement.lang = language;
+  languageSelect.value = language;
+  for (const [node, text] of translated) {
+    node.textContent = t(text);
+  }
+}
+
+languageSelect.addEventListener('change', async () => {
+  const language = setLanguage(languageSelect.value);
+  statusEl.hidden = true;
+  showLanguage(language);
+  await chrome.storage.local.set({ [LANGUAGE_KEY]: language });
+});
+
+loadLanguage().then(showLanguage);
 load();

@@ -1,6 +1,6 @@
 # Privacy Policy — PriceBuddy Companion
 
-**Last updated: 24 August 2026**
+**Last updated: 15 December 2026**
 
 PriceBuddy Companion is a client for a PriceBuddy server that **you** run. The
 extension has no backend of its own. Nothing is sent to the developer, and there
@@ -13,16 +13,13 @@ to the developer:
 
 | Data | Where | Why |
 | ---- | ----- | --- |
-| Your PriceBuddy instance URL | `chrome.storage.sync` | To know which server to talk to |
-| Your PriceBuddy API token | `chrome.storage.sync` | To authenticate to that server |
-| Light/dark theme preference | `chrome.storage.sync` | To remember your choice |
-| Draft scrape strategies, per domain | `chrome.storage.local` | So work in progress survives a page reload |
-| Which features your instance supports | `chrome.storage.local` | A short-lived cache of your server's own capability flags, so the panel doesn't re-ask on every open |
+| Your PriceBuddy instance URL | `storage.local` | To know which server to talk to |
+| Your PriceBuddy API token | `storage.local` | To authenticate to that server |
+| Light/dark theme preference | `storage.local` | To remember your choice |
+| Draft scrape strategies, per domain | `storage.local` | So work in progress survives a page reload |
+| Which features your instance supports | `storage.local` | A short-lived cache of your server's own capability flags, so the panel doesn't re-ask on every open |
 
-`chrome.storage.sync` is synchronised by Chrome across the devices where you are
-signed in to the same Google profile. This means **your API token is synced by
-Chrome to your own Google account**. If you would rather it did not leave this
-device, turn off extension sync in Chrome's sync settings.
+Nothing is synchronised to a browser account. The API token stays on this device.
 
 Uninstalling the extension deletes all of the above.
 
@@ -39,7 +36,9 @@ settings. It sends:
 - **Draft scrape strategy values** — the CSS/XPath/regex selectors you type or
   pick, when you press *Test all* or *Save to store*.
 
-It does **not** send page content, form data, cookies, passwords, or your
+- **The title of the page** — as the product name, when your server finds no name.
+
+Apart from that title, it does **not** send page content, form data, cookies, passwords, or your
 browsing history. The page's HTML is read on your device, so you can point at the
 elements you want scraped; it is never transmitted. Nothing runs on a page at all
 until you click the toolbar icon on that page.
@@ -92,4 +91,4 @@ notes. The "last updated" date above always reflects the current version.
 PriceBuddy: <https://pricebuddy.app>
 
 Open an issue at
-<https://github.com/jez500/pricebuddy-browser-extensions/issues>.
+<https://github.com/MerlinovaBoroda/pricebuddy-browser-extensions/issues>.

@@ -17,7 +17,7 @@ value-for-effort. File references are `path:line` at time of writing.
 - [x] Validate the API URL scheme on the options page (`apiUrlError`)
 - [x] Add `short_name`, `homepage_url`, `minimum_chrome_version`
 - [x] Fix README drift (Usage described buttons that don't exist), broken links, paths
-- [x] Add root README, LICENSE (MIT), PRIVACY.md, PUBLISHING.md, CLAUDE.md
+- [x] Add root README, LICENSE (MIT), PRIVACY.md, PUBLISHING.md
 - [x] Confirm the GitHub URL against the `origin` remote — `jez500/pricebuddy-browser-extensions`
       was correct; upstream `jez500/pricebuddy` verified live
 - [x] Licence decision: **MIT**, kept deliberately rather than inheriting

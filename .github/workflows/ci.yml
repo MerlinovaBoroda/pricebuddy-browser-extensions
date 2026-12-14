@@ -2,16 +2,16 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [firefox]
   pull_request:
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
 
@@ -26,7 +26,7 @@ jobs:
           # Classic scripts (content scripts + options) and ES modules (service
           # worker + api client) need different parse modes. package.json is
           # commonjs so the tests run, which is why --input-type is needed here.
-          for f in src/content/panel.js src/content/viewmodels.js src/content/attach-product.js src/options/options.js; do
+          for f in src/i18n.js src/content/panel.js src/content/viewmodels.js src/content/attach-product.js src/options/options.js; do
             node --check "$f" && echo "ok  $f"
           done
           for f in src/background.js src/lib/api.js; do
@@ -52,7 +52,7 @@ jobs:
             // Every file the manifest points at must exist, or the extension
             // fails to load with an unhelpful error.
             const refs = [
-              m.background?.service_worker,
+              ...(m.background?.scripts ?? []),
               m.options_ui?.page,
               ...Object.values(m.icons ?? {}),
               ...Object.values(m.action?.default_icon ?? {}),
@@ -64,12 +64,12 @@ jobs:
             }
 
             // Permissions are the main store-review risk; adding one should be a
-            // deliberate act that updates this list and the justifications in
-            // PUBLISHING.md, not something that slips in.
+            // deliberate act that updates this list and PRIVACY.md, not something
+            // that slips in.
             const allowed = ["storage", "scripting", "activeTab"];
             for (const p of m.permissions ?? []) {
               if (!allowed.includes(p))
-                fail(`unexpected permission "${p}" — update PUBLISHING.md justifications and this allowlist`);
+                fail(`unexpected permission "${p}" — update PRIVACY.md and this allowlist`);
             }
             if (m.host_permissions?.length)
               fail("host_permissions should stay empty; use optional_host_permissions");
@@ -78,11 +78,14 @@ jobs:
             console.log(`manifest OK — description ${m.description.length}/132 chars`);
           '
 
+      - name: Check with Mozilla's linter
+        run: npx -y web-ext@latest lint --source-dir chrome
+
       - name: Reject remotely-hosted resources
         run: |
           # A CDN font or script leaks the user's browsing to a third party from
           # every page the panel opens on, breaks under a strict host CSP, and is
-          # a Chrome Web Store review risk.
+          # a review risk.
           if grep -rnE "https?://(fonts\.(googleapis|gstatic)|cdn[a-z]*\.|unpkg|jsdelivr|ajax\.googleapis)" chrome/src chrome/manifest.json; then
             echo "::error::Remote resource reference found — bundle it locally."
             exit 1
@@ -103,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Build package
         run: |
@@ -116,7 +119,7 @@ jobs:
           unzip -l pricebuddy-companion-ci.zip | grep -qE " manifest\.json$" \
             || { echo "::error::manifest.json is not at the zip root"; exit 1; }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: extension-zip
           path: pricebuddy-companion-ci.zip

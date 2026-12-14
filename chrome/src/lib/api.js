@@ -7,6 +7,10 @@
 // Tokens are minted in PriceBuddy under the user's profile / API key management,
 // scoped with the abilities above. See README.md.
 
+import '../i18n.js';
+
+const { t } = self.PBI18n;
+
 // Without a timeout a hung request leaves the panel on a spinner with no way
 // out. That was not hypothetical: before PriceBuddy bounded it, an unreachable
 // AI healing provider blocked `meta-extraction` for that provider's whole
@@ -39,7 +43,7 @@ export class PriceBuddyClient {
    */
   async request(path, options = {}) {
     if (!this.configured) {
-      throw new Error('PriceBuddy is not configured. Open the extension options to set an API URL and token.');
+      throw new Error(t('PriceBuddy is not configured. Open the extension options to set an API URL and token.'));
     }
 
     const { timeoutMs = DEFAULT_TIMEOUT_MS, ...init } = options;
@@ -62,13 +66,13 @@ export class PriceBuddyClient {
     } catch (err) {
       if (err.name === 'AbortError') {
         const timeout = new Error(
-          `PriceBuddy didn't respond within ${Math.round(timeoutMs / 1000)}s. It may still be working — try again in a moment.`,
+          t("PriceBuddy didn't respond within {n}s. It may still be working — try again in a moment.", { n: Math.round(timeoutMs / 1000) }),
         );
         timeout.status = 0;
         timeout.timedOut = true;
         throw timeout;
       }
-      throw new Error(`Could not reach ${this.apiUrl}. Check the URL and that the instance is online. (${err.message})`);
+      throw new Error(t('Could not reach {url}. Check the URL and that the instance is online. ({error})', { url: this.apiUrl, error: err.message }));
     } finally {
       clearTimeout(timer);
     }

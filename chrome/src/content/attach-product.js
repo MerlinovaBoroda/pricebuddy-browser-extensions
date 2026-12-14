@@ -14,6 +14,7 @@
     return;
   }
 
+  const { t } = window.PBI18n;
   const SEARCH_DEBOUNCE_MS = 250;
 
   // A primary action with a ▾ beside it for the alternatives. The menu closes on
@@ -29,7 +30,7 @@
     const toggle = el('button', {
       className: `pb-btn ${variant} pb-split-toggle`,
       textContent: '▾',
-      title: 'More ways to track',
+      title: t('More ways to track'),
     });
     toggle.setAttribute('aria-haspopup', 'menu');
     toggle.setAttribute('aria-expanded', 'false');
@@ -87,10 +88,10 @@
     const input = el('input', {
       className: 'pb-input pb-attach-search',
       type: 'search',
-      placeholder: 'Search your products…',
+      placeholder: t('Search your products…'),
       autocomplete: 'off',
     });
-    input.setAttribute('aria-label', 'Search your products');
+    input.setAttribute('aria-label', t('Search your products'));
 
     const note = el('div', { className: 'pb-attach-note' });
     const list = el('div', { className: 'pb-attach-list' });
@@ -98,10 +99,10 @@
 
     const submit = el('button', {
       className: 'pb-btn pb-btn-primary pb-btn-grow',
-      textContent: '+ Add to existing product',
+      textContent: t('+ Add to existing product'),
       disabled: true,
     });
-    const cancel = el('button', { className: 'pb-btn pb-btn-soft', textContent: 'Cancel' });
+    const cancel = el('button', { className: 'pb-btn pb-btn-soft', textContent: t('Cancel') });
     cancel.addEventListener('click', onCancel);
 
     function message(text) {
@@ -126,7 +127,7 @@
         submit.disabled = true;
       }
       if (!options.length) {
-        message('No products match.');
+        message(t('No products match.'));
         return;
       }
       for (const option of options) {
@@ -151,7 +152,7 @@
       }
       note.textContent = res.note || '';
       if (!res.ok) {
-        message(res.error || 'Couldn’t load your products.');
+        message(res.error || t('Couldn’t load your products.'));
         return;
       }
       renderOptions(res.options);
@@ -196,24 +197,24 @@
       }
       submit.disabled = true;
       cancel.disabled = true;
-      submit.textContent = 'Adding…';
+      submit.textContent = t('Adding…');
       const ok = await onSubmit(selected);
       if (!ok) {
         submit.disabled = !selected;
         cancel.disabled = false;
-        submit.textContent = '+ Add to existing product';
+        submit.textContent = t('+ Add to existing product');
       }
     });
 
     const box = el('div', { className: 'pb-attach' }, [
-      el('div', { className: 'pb-attach-head', textContent: 'Add this page to an existing product' }),
+      el('div', { className: 'pb-attach-head', textContent: t('Add this page to an existing product') }),
       input,
       note,
       list,
       el('div', { className: 'pb-row2' }, [cancel, submit]),
     ]);
 
-    message('Loading your products…');
+    message(t('Loading your products…'));
     run('');
     // Focus once attached, so typing goes straight into the search.
     setTimeout(() => input.focus(), 0);

@@ -1,19 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "PriceBuddy Companion",
+  "name": "PriceBuddy Companion UA",
   "short_name": "PriceBuddy",
-  "version": "0.1.1",
-  "description": "Pick price/title/image selectors on any product page and test them live against your PriceBuddy instance.",
-  "homepage_url": "https://github.com/jez500/pricebuddy-browser-extensions",
-  "minimum_chrome_version": "102",
+  "version": "0.1.1.1",
+  "description": "Відстежуйте ціни з будь-якої сторінки товару у власному PriceBuddy.",
+  "homepage_url": "https://github.com/MerlinovaBoroda/pricebuddy-browser-extensions",
   "permissions": ["storage", "scripting", "activeTab"],
-  "optional_host_permissions": ["<all_urls>"],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
   "background": {
-    "service_worker": "src/background.js",
+    "scripts": [
+      "src/background.js"
+    ],
     "type": "module"
   },
   "action": {
-    "default_title": "PriceBuddy Companion — toggle store helper",
+    "default_title": "PriceBuddy Companion",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -28,5 +31,21 @@
   "options_ui": {
     "page": "src/options/options.html",
     "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pricebuddy-companion-ua@merlinovaboroda.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "browsingActivity",
+          "websiteContent",
+          "authenticationInfo"
+        ]
+      }
+    }
   }
 }

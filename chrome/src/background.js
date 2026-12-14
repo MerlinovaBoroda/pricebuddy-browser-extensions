@@ -10,11 +10,14 @@
 //     `optional_host_permissions` and is requested from the options page once
 //     they enter it. Without it the service worker's fetch would be blocked.
 
+import './i18n.js';
 import { PriceBuddyClient } from './lib/api.js';
+
+const { t, loadLanguage } = self.PBI18n;
 
 const SETTINGS_KEY = 'pricebuddy.settings';
 
-const PANEL_FILES = ['src/content/viewmodels.js', 'src/content/attach-product.js', 'src/content/panel.js'];
+const PANEL_FILES = ['src/i18n.js', 'src/content/viewmodels.js', 'src/content/attach-product.js', 'src/content/panel.js'];
 
 /**
  * The host-permission pattern for a PriceBuddy base URL.
@@ -32,7 +35,7 @@ export function originPattern(apiUrl) {
 
 /** @returns {Promise<{apiUrl:string, token:string}>} */
 async function getSettings() {
-  const stored = await chrome.storage.sync.get(SETTINGS_KEY);
+  const stored = await chrome.storage.local.get(SETTINGS_KEY);
   return stored[SETTINGS_KEY] || { apiUrl: '', token: '' };
 }
 
@@ -62,7 +65,7 @@ async function getClient() {
 
   if (pattern && !(await chrome.permissions.contains({ origins: [pattern] }))) {
     const err = new Error(
-      'PriceBuddy Companion needs permission to reach your instance. Open the extension options and press Save to grant it.',
+      t('PriceBuddy Companion needs permission to reach your instance. Open the extension options and press Save to grant it.'),
     );
     err.status = 0;
     err.needsPermission = true;
@@ -98,11 +101,12 @@ chrome.action.onClicked.addListener(async (tab) => {
     // without access). Nothing can run here, so say so on the icon rather than
     // leaving the click looking broken.
     console.warn('PriceBuddy: cannot run on this page.', err);
+    await loadLanguage();
     await chrome.action.setBadgeText({ tabId: tab.id, text: 'n/a' });
     await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#dc2626' });
     await chrome.action.setTitle({
       tabId: tab.id,
-      title: 'PriceBuddy Companion can’t run on this page',
+      title: t('PriceBuddy Companion can’t run on this page'),
     });
   }
 });
@@ -125,6 +129,7 @@ function isExtensionPage(sender) {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   (async () => {
     try {
+      await loadLanguage();
       switch (message.type) {
         case 'pb:get-settings': {
           sendResponse({ ok: true, data: await getPublicSettings() });

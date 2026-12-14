@@ -21,6 +21,7 @@
   window.__priceBuddyCompanionLoaded = true;
 
   const V = window.PBView;
+  const { t, plural } = window.PBI18n;
 
   // PriceBuddy wordmark, copied from ../price-buddy/public/images/logo-full.svg
   // (editor cruft stripped). Fills are driven by --logo-symbol / --logo-text,
@@ -29,19 +30,25 @@
   // extension needs no web_accessible_resources. The options page inlines its own
   // copy for the same reason, so this markup exists three times: here,
   // options.html, and images/logo-full.svg as the canonical source. Keep in sync.
-  const LOGO_SVG = '<svg width="1920" height="300" viewBox="0 0 1920 300" xmlns="http://www.w3.org/2000/svg" ><g><g transform="matrix(11.659996,0,0,10.722209,189.2271,704.3276)"><path style="fill:var(--logo-symbol,#2dd4bf)" d="m 10.109308,-59.47752 c 0,3.731091 -1.6265938,6.441762 -1.6950008,6.554825 -0.137761,0.225178 -0.376243,0.348691 -0.622323,0.348691 -0.129232,0 -0.25938,-0.03421 -0.377194,-0.105461 -0.343942,-0.209026 -0.454153,-0.656528 -0.24608,-1.000469 0.01534,-0.0247 1.483125,-2.492144 1.483125,-5.797585 0,-1.885023 -1.225645,-3.253185 -2.914946,-3.253185 -1.607589,0 -2.914943,1.307355 -2.914943,2.915895 0,0.685031 0.331589,2.425637 0.458905,3.038459 0.08266,0.394297 -0.171,0.780043 -0.565319,0.862703 -0.394296,0.08076 -0.780042,-0.171021 -0.861749,-0.564367 -0.05034,-0.240379 -0.491208,-2.377181 -0.491208,-3.336795 0,-2.411385 1.961983,-4.373366 4.374314,-4.373366 2.492148,0 4.3724188,2.024689 4.3724188,4.710655 z m -4.2489048,1.146786 c 0.289785,2.421836 0.709733,7.141045 0.227089,7.621802 l -10.589951,10.590899 c -0.650829,0.651779 -1.708303,0.651779 -2.360082,-9.5e-4 l -7.0811862,-7.080236 c -0.651776,-0.650826 -0.651776,-1.708303 0,-2.360077 l 10.5908952,-10.589953 c 0.168157,-0.168169 1.999985,-0.175771 4.05982701,-0.06841 -0.01128,0.135866 -0.04087,0.264131 -0.04087,0.402847 0,0.528263 0.116866,1.347259 0.239432,2.067445 -0.215657,0.320188 -0.342042,0.704983 -0.342042,1.120182 0,1.105931 0.89690899,2.002837 2.00283999,2.002837 1.105931,0 2.002835,-0.896906 2.002835,-2.002837 0,-0.68123 -0.341089,-1.281701 -0.860801,-1.642744 -0.106396,-0.633725 -0.191919,-1.245597 -0.191919,-1.544883 0,-0.06461 0.01331,-0.124463 0.01895,-0.188123 0.25368,0.0266 0.503556,0.05416 0.740136,0.08361 1.399513,0.171971 1.413768,0.169121 1.584786,1.588588 z m -5.64461599,7.925839 c -0.164373,-0.457005 -0.438001,-1.005222 -1.031822,-1.636096 l 0.803794,-0.804745 -0.895003,-0.894056 -0.86745401,0.868403 c -1.161036,-0.795244 -2.358179,-0.730636 -3.170523,0.08171 -0.885506,0.885504 -0.676481,2.009489 -0.0266,3.315889 0.446553,0.904509 0.52826,1.425171 0.181471,1.771962 -0.356294,0.356294 -0.931113,0.201441 -1.452723,-0.319239 -0.59286,-0.592869 -0.940604,-1.325407 -1.113522,-1.919226 l -1.343459,0.796195 c 0.155813,0.537762 0.575766,1.304502 1.168638,1.935378 l -0.876004,0.876954 0.894056,0.895003 0.941561,-0.940608 c 1.241795,0.876004 2.494045,0.75819 3.306389,-0.05413 0.831349,-0.833249 0.904509,-1.764362 0.191919,-3.243685 -0.494058,-1.060327 -0.612822,-1.580987 -0.320189,-1.872674 0.256532,-0.256529 0.712587,-0.329688 1.306406,0.264133 0.658429,0.658428 0.876952,1.297854 0.995718,1.636093 z" /></g><g style="font-size:278.389px;letter-spacing:-10.8402px;stroke-width:23.1991" aria-label="PriceBuddy"><path style="fill:var(--logo-text,#030712)" d="M 361.94594,232.79257 V 37.920267 h 72.93792 q 24.77662,0 42.59352,8.073281 17.8169,7.794892 27.28212,22.827899 9.74362,14.754617 9.74362,35.912183 0,20.60079 -9.74362,35.63379 -9.46522,14.75462 -27.28212,22.8279 -17.8169,8.07328 -42.59352,8.07328 h -61.52397 l 9.18684,-9.74361 v 71.26758 z m 20.60079,-69.59725 -9.18684,-10.022 h 60.96719 q 29.23085,0 44.26386,-12.52751 15.31139,-12.80589 15.31139,-35.91218 0,-23.384678 -15.31139,-36.190572 -15.03301,-12.805895 -44.26386,-12.805895 h -60.96719 l 9.18684,-9.743615 z m 157.86345,69.59725 V 86.638343 h 18.93045 v 39.809627 l -1.94872,-6.95972 q 6.12456,-16.70334 20.60079,-25.333404 14.47623,-8.908448 35.91218,-8.908448 v 19.208842 q -1.11356,0 -2.22711,0 -1.11356,-0.27839 -2.22711,-0.27839 -23.10629,0 -36.19057,14.19784 -13.08429,13.91945 -13.08429,39.80963 v 74.60825 z m 98.56659,0 V 86.638343 h 19.76562 V 232.79257 Z M 648.99878,54.345218 q -6.12456,0 -10.3004,-4.175835 -4.17583,-4.175835 -4.17583,-10.022004 0,-5.846169 4.17583,-9.743615 4.17584,-4.175836 10.3004,-4.175836 6.12455,0 10.30039,3.897447 4.17583,3.897446 4.17583,9.743615 0,6.124558 -4.17583,10.300393 -3.89745,4.175835 -10.30039,4.175835 z M 763.71175,234.18452 q -21.71434,0 -38.97446,-9.46523 -16.98173,-9.74361 -26.72535,-26.44695 -9.74361,-16.98173 -9.74361,-38.69608 0,-21.99273 9.74361,-38.69607 9.74362,-16.70334 26.72535,-26.168566 17.26012,-9.465226 38.97446,-9.465226 18.65206,0 33.68507,7.238114 15.033,7.238114 23.66306,21.714338 l -14.75461,10.02201 q -7.51651,-11.13556 -18.65207,-16.42495 -11.13556,-5.28939 -24.21984,-5.28939 -15.58979,0 -28.11729,7.23811 -12.52751,6.95973 -19.76562,19.76562 -7.23811,12.80589 -7.23811,30.06601 0,17.26012 7.23811,30.06602 7.23811,12.80589 19.76562,20.044 12.5275,6.95973 28.11729,6.95973 13.08428,0 24.21984,-5.28939 11.13556,-5.28939 18.65207,-16.14656 l 14.75461,10.022 q -8.63006,14.19784 -23.66306,21.71434 -15.03301,7.23812 -33.68507,7.23812 z m 144.77897,0 q -22.8279,0 -40.08802,-9.46523 -17.26012,-9.74361 -27.00373,-26.44695 -9.74362,-16.98173 -9.74362,-38.69608 0,-21.71434 9.18684,-38.41768 9.46522,-16.70334 25.61179,-26.168567 16.42495,-9.743615 36.74735,-9.743615 20.60078,0 36.46896,9.465226 16.14656,9.186836 25.3334,26.168566 9.18683,16.70334 9.18683,38.69607 0,1.39195 -0.27839,3.06228 0,1.39195 0,3.06228 H 846.68836 V 150.9462 h 116.64499 l -7.79489,5.84617 q 0,-15.86817 -6.95973,-28.11729 -6.68133,-12.5275 -18.37367,-19.48723 -11.69234,-6.95972 -27.00373,-6.95972 -15.03301,0 -27.00374,6.95972 -11.97072,6.95973 -18.65206,19.48723 -6.68134,12.52751 -6.68134,28.67407 v 3.06228 q 0,16.70334 7.23812,29.50923 7.5165,12.52751 20.60078,19.76562 13.36268,6.95973 30.34441,6.95973 13.36267,0 24.77662,-4.73261 11.69234,-4.73262 20.04401,-14.47623 l 11.13556,12.80589 q -9.74362,11.69234 -24.49824,17.8169 -14.47623,6.12456 -32.01473,6.12456 z" /><path style="fill:var(--logo-text,#030712)" d="M 995.64348,232.79257 V 37.920267 h 99.66322 q 38.4177,0 57.3482,14.197839 18.9304,13.91945 18.9304,36.747349 0,15.033005 -8.0732,26.446955 -7.7949,11.13556 -22.2712,17.8169 -14.1978,6.40294 -33.9634,6.40294 l 5.5678,-13.36267 q 20.6007,0 35.9121,6.40295 15.3114,6.12456 23.6631,18.09528 8.6301,11.69234 8.6301,28.67407 0,25.3334 -20.6008,39.53124 -20.3224,13.91945 -59.5753,13.91945 z m 54.56422,-39.80963 h 46.2126 q 14.1978,0 21.436,-4.73261 7.5165,-5.011 7.5165,-15.03301 0,-10.022 -7.5165,-14.75461 -7.2382,-5.01101 -21.436,-5.01101 h -50.11 v -38.13929 h 41.7583 q 13.9195,0 20.8792,-4.73261 6.9597,-4.73262 6.9597,-14.197842 0,-9.465226 -6.9597,-13.91945 -6.9597,-4.732613 -20.8792,-4.732613 h -37.8609 z m 209.6437,42.31513 q -18.3737,0 -33.1283,-7.23811 -14.4762,-7.23812 -22.8279,-22.54951 -8.0733,-15.58979 -8.0733,-39.25285 V 81.90573 h 52.8939 v 75.72181 q 0,17.53851 6.403,25.05501 6.6813,7.5165 18.652,7.5165 7.7949,0 14.1979,-3.61905 6.4029,-3.61906 10.3004,-11.41395 3.8974,-8.07328 3.8974,-20.60079 V 81.90573 h 52.8939 v 150.88684 h -50.3884 v -42.59352 l 9.7436,11.97073 q -7.7949,16.70334 -22.5495,25.05501 -14.7546,8.07328 -32.0147,8.07328 z m 184.0319,0 q -20.6008,0 -37.5825,-9.46522 -16.7033,-9.74362 -26.7253,-27.00374 -10.022,-17.5385 -10.022,-41.75835 0,-23.94145 10.022,-41.20157 10.022,-17.538509 26.7253,-27.003735 16.9817,-9.465226 37.5825,-9.465226 19.4872,0 32.8499,8.35167 13.6411,8.35167 20.6008,25.611791 6.9597,17.26012 6.9597,43.70707 0,27.00374 -6.6813,44.26385 -6.6813,17.26012 -20.044,25.61179 -13.3627,8.35167 -33.6851,8.35167 z m 11.1356,-42.03674 q 8.9084,0 15.8682,-4.17583 7.2381,-4.17584 11.4139,-12.24912 4.1758,-8.35167 4.1758,-19.76562 0,-11.41395 -4.1758,-19.20884 -4.1758,-8.07328 -11.4139,-12.24912 -6.9598,-4.17583 -15.8682,-4.17583 -9.1869,0 -16.425,4.17583 -6.9597,4.17584 -11.1355,12.24912 -4.1759,7.79489 -4.1759,19.20884 0,11.41395 4.1759,19.76562 4.1758,8.07328 11.1355,12.24912 7.2381,4.17583 16.425,4.17583 z m 33.1283,39.53124 v -25.89018 l 0.2784,-49.83163 -2.7839,-49.83163 V 26.227928 h 52.8939 V 232.79257 Z m 139.2115,2.5055 q -20.6008,0 -37.5826,-9.46522 -16.7033,-9.74362 -26.7253,-27.00374 -10.022,-17.5385 -10.022,-41.75835 0,-23.94145 10.022,-41.20157 10.022,-17.538509 26.7253,-27.003735 16.9818,-9.465226 37.5826,-9.465226 19.4872,0 32.8499,8.35167 13.641,8.35167 20.6007,25.611791 6.9598,17.26012 6.9598,43.70707 0,27.00374 -6.6814,44.26385 -6.6813,17.26012 -20.044,25.61179 -13.3626,8.35167 -33.685,8.35167 z m 11.1355,-42.03674 q 8.9085,0 15.8682,-4.17583 7.2381,-4.17584 11.4139,-12.24912 4.1759,-8.35167 4.1759,-19.76562 0,-11.41395 -4.1759,-19.20884 -4.1758,-8.07328 -11.4139,-12.24912 -6.9597,-4.17583 -15.8682,-4.17583 -9.1868,0 -16.4249,4.17583 -6.9598,4.17584 -11.1356,12.24912 -4.1758,7.79489 -4.1758,19.20884 0,11.41395 4.1758,19.76562 4.1758,8.07328 11.1356,12.24912 7.2381,4.17583 16.4249,4.17583 z m 33.1283,39.53124 v -25.89018 l 0.2784,-49.83163 -2.7839,-49.83163 V 26.227928 h 52.8939 V 232.79257 Z m 99.4019,56.51297 q -11.9708,0 -24.2199,-3.89745 -11.9707,-3.61905 -19.4872,-9.74361 l 18.3737,-37.02574 q 4.7326,4.17584 10.8571,6.40295 6.403,2.5055 12.5275,2.5055 8.6301,0 13.6411,-3.89745 5.011,-3.89744 8.6301,-12.24911 l 6.9597,-17.53851 4.1758,-5.28939 51.2236,-126.667 h 50.3884 l -65.143,157.0114 q -7.7949,19.48723 -18.0953,30.3444 -10.022,11.13556 -22.5495,15.58979 -12.2491,4.45422 -27.2821,4.45422 z m 20.6008,-50.11002 -66.535,-157.28979 h 54.2858 l 48.9965,121.93439 z" /></g></g></svg>';
+  const LOGO_SVG = '<svg width="1920" height="300" viewBox="0 0 1920 300" xmlns="http://www.w3.org/2000/svg" ><g><g transform="matrix(11.659996,0,0,10.722209,189.2271,704.3276)"><path d="m 10.109308,-59.47752 c 0,3.731091 -1.6265938,6.441762 -1.6950008,6.554825 -0.137761,0.225178 -0.376243,0.348691 -0.622323,0.348691 -0.129232,0 -0.25938,-0.03421 -0.377194,-0.105461 -0.343942,-0.209026 -0.454153,-0.656528 -0.24608,-1.000469 0.01534,-0.0247 1.483125,-2.492144 1.483125,-5.797585 0,-1.885023 -1.225645,-3.253185 -2.914946,-3.253185 -1.607589,0 -2.914943,1.307355 -2.914943,2.915895 0,0.685031 0.331589,2.425637 0.458905,3.038459 0.08266,0.394297 -0.171,0.780043 -0.565319,0.862703 -0.394296,0.08076 -0.780042,-0.171021 -0.861749,-0.564367 -0.05034,-0.240379 -0.491208,-2.377181 -0.491208,-3.336795 0,-2.411385 1.961983,-4.373366 4.374314,-4.373366 2.492148,0 4.3724188,2.024689 4.3724188,4.710655 z m -4.2489048,1.146786 c 0.289785,2.421836 0.709733,7.141045 0.227089,7.621802 l -10.589951,10.590899 c -0.650829,0.651779 -1.708303,0.651779 -2.360082,-9.5e-4 l -7.0811862,-7.080236 c -0.651776,-0.650826 -0.651776,-1.708303 0,-2.360077 l 10.5908952,-10.589953 c 0.168157,-0.168169 1.999985,-0.175771 4.05982701,-0.06841 -0.01128,0.135866 -0.04087,0.264131 -0.04087,0.402847 0,0.528263 0.116866,1.347259 0.239432,2.067445 -0.215657,0.320188 -0.342042,0.704983 -0.342042,1.120182 0,1.105931 0.89690899,2.002837 2.00283999,2.002837 1.105931,0 2.002835,-0.896906 2.002835,-2.002837 0,-0.68123 -0.341089,-1.281701 -0.860801,-1.642744 -0.106396,-0.633725 -0.191919,-1.245597 -0.191919,-1.544883 0,-0.06461 0.01331,-0.124463 0.01895,-0.188123 0.25368,0.0266 0.503556,0.05416 0.740136,0.08361 1.399513,0.171971 1.413768,0.169121 1.584786,1.588588 z m -5.64461599,7.925839 c -0.164373,-0.457005 -0.438001,-1.005222 -1.031822,-1.636096 l 0.803794,-0.804745 -0.895003,-0.894056 -0.86745401,0.868403 c -1.161036,-0.795244 -2.358179,-0.730636 -3.170523,0.08171 -0.885506,0.885504 -0.676481,2.009489 -0.0266,3.315889 0.446553,0.904509 0.52826,1.425171 0.181471,1.771962 -0.356294,0.356294 -0.931113,0.201441 -1.452723,-0.319239 -0.59286,-0.592869 -0.940604,-1.325407 -1.113522,-1.919226 l -1.343459,0.796195 c 0.155813,0.537762 0.575766,1.304502 1.168638,1.935378 l -0.876004,0.876954 0.894056,0.895003 0.941561,-0.940608 c 1.241795,0.876004 2.494045,0.75819 3.306389,-0.05413 0.831349,-0.833249 0.904509,-1.764362 0.191919,-3.243685 -0.494058,-1.060327 -0.612822,-1.580987 -0.320189,-1.872674 0.256532,-0.256529 0.712587,-0.329688 1.306406,0.264133 0.658429,0.658428 0.876952,1.297854 0.995718,1.636093 z" /></g><g aria-label="PriceBuddy"><path d="M 361.94594,232.79257 V 37.920267 h 72.93792 q 24.77662,0 42.59352,8.073281 17.8169,7.794892 27.28212,22.827899 9.74362,14.754617 9.74362,35.912183 0,20.60079 -9.74362,35.63379 -9.46522,14.75462 -27.28212,22.8279 -17.8169,8.07328 -42.59352,8.07328 h -61.52397 l 9.18684,-9.74361 v 71.26758 z m 20.60079,-69.59725 -9.18684,-10.022 h 60.96719 q 29.23085,0 44.26386,-12.52751 15.31139,-12.80589 15.31139,-35.91218 0,-23.384678 -15.31139,-36.190572 -15.03301,-12.805895 -44.26386,-12.805895 h -60.96719 l 9.18684,-9.743615 z m 157.86345,69.59725 V 86.638343 h 18.93045 v 39.809627 l -1.94872,-6.95972 q 6.12456,-16.70334 20.60079,-25.333404 14.47623,-8.908448 35.91218,-8.908448 v 19.208842 q -1.11356,0 -2.22711,0 -1.11356,-0.27839 -2.22711,-0.27839 -23.10629,0 -36.19057,14.19784 -13.08429,13.91945 -13.08429,39.80963 v 74.60825 z m 98.56659,0 V 86.638343 h 19.76562 V 232.79257 Z M 648.99878,54.345218 q -6.12456,0 -10.3004,-4.175835 -4.17583,-4.175835 -4.17583,-10.022004 0,-5.846169 4.17583,-9.743615 4.17584,-4.175836 10.3004,-4.175836 6.12455,0 10.30039,3.897447 4.17583,3.897446 4.17583,9.743615 0,6.124558 -4.17583,10.300393 -3.89745,4.175835 -10.30039,4.175835 z M 763.71175,234.18452 q -21.71434,0 -38.97446,-9.46523 -16.98173,-9.74361 -26.72535,-26.44695 -9.74361,-16.98173 -9.74361,-38.69608 0,-21.99273 9.74361,-38.69607 9.74362,-16.70334 26.72535,-26.168566 17.26012,-9.465226 38.97446,-9.465226 18.65206,0 33.68507,7.238114 15.033,7.238114 23.66306,21.714338 l -14.75461,10.02201 q -7.51651,-11.13556 -18.65207,-16.42495 -11.13556,-5.28939 -24.21984,-5.28939 -15.58979,0 -28.11729,7.23811 -12.52751,6.95973 -19.76562,19.76562 -7.23811,12.80589 -7.23811,30.06601 0,17.26012 7.23811,30.06602 7.23811,12.80589 19.76562,20.044 12.5275,6.95973 28.11729,6.95973 13.08428,0 24.21984,-5.28939 11.13556,-5.28939 18.65207,-16.14656 l 14.75461,10.022 q -8.63006,14.19784 -23.66306,21.71434 -15.03301,7.23812 -33.68507,7.23812 z m 144.77897,0 q -22.8279,0 -40.08802,-9.46523 -17.26012,-9.74361 -27.00373,-26.44695 -9.74362,-16.98173 -9.74362,-38.69608 0,-21.71434 9.18684,-38.41768 9.46522,-16.70334 25.61179,-26.168567 16.42495,-9.743615 36.74735,-9.743615 20.60078,0 36.46896,9.465226 16.14656,9.186836 25.3334,26.168566 9.18683,16.70334 9.18683,38.69607 0,1.39195 -0.27839,3.06228 0,1.39195 0,3.06228 H 846.68836 V 150.9462 h 116.64499 l -7.79489,5.84617 q 0,-15.86817 -6.95973,-28.11729 -6.68133,-12.5275 -18.37367,-19.48723 -11.69234,-6.95972 -27.00373,-6.95972 -15.03301,0 -27.00374,6.95972 -11.97072,6.95973 -18.65206,19.48723 -6.68134,12.52751 -6.68134,28.67407 v 3.06228 q 0,16.70334 7.23812,29.50923 7.5165,12.52751 20.60078,19.76562 13.36268,6.95973 30.34441,6.95973 13.36267,0 24.77662,-4.73261 11.69234,-4.73262 20.04401,-14.47623 l 11.13556,12.80589 q -9.74362,11.69234 -24.49824,17.8169 -14.47623,6.12456 -32.01473,6.12456 z" /><path d="M 995.64348,232.79257 V 37.920267 h 99.66322 q 38.4177,0 57.3482,14.197839 18.9304,13.91945 18.9304,36.747349 0,15.033005 -8.0732,26.446955 -7.7949,11.13556 -22.2712,17.8169 -14.1978,6.40294 -33.9634,6.40294 l 5.5678,-13.36267 q 20.6007,0 35.9121,6.40295 15.3114,6.12456 23.6631,18.09528 8.6301,11.69234 8.6301,28.67407 0,25.3334 -20.6008,39.53124 -20.3224,13.91945 -59.5753,13.91945 z m 54.56422,-39.80963 h 46.2126 q 14.1978,0 21.436,-4.73261 7.5165,-5.011 7.5165,-15.03301 0,-10.022 -7.5165,-14.75461 -7.2382,-5.01101 -21.436,-5.01101 h -50.11 v -38.13929 h 41.7583 q 13.9195,0 20.8792,-4.73261 6.9597,-4.73262 6.9597,-14.197842 0,-9.465226 -6.9597,-13.91945 -6.9597,-4.732613 -20.8792,-4.732613 h -37.8609 z m 209.6437,42.31513 q -18.3737,0 -33.1283,-7.23811 -14.4762,-7.23812 -22.8279,-22.54951 -8.0733,-15.58979 -8.0733,-39.25285 V 81.90573 h 52.8939 v 75.72181 q 0,17.53851 6.403,25.05501 6.6813,7.5165 18.652,7.5165 7.7949,0 14.1979,-3.61905 6.4029,-3.61906 10.3004,-11.41395 3.8974,-8.07328 3.8974,-20.60079 V 81.90573 h 52.8939 v 150.88684 h -50.3884 v -42.59352 l 9.7436,11.97073 q -7.7949,16.70334 -22.5495,25.05501 -14.7546,8.07328 -32.0147,8.07328 z m 184.0319,0 q -20.6008,0 -37.5825,-9.46522 -16.7033,-9.74362 -26.7253,-27.00374 -10.022,-17.5385 -10.022,-41.75835 0,-23.94145 10.022,-41.20157 10.022,-17.538509 26.7253,-27.003735 16.9817,-9.465226 37.5825,-9.465226 19.4872,0 32.8499,8.35167 13.6411,8.35167 20.6008,25.611791 6.9597,17.26012 6.9597,43.70707 0,27.00374 -6.6813,44.26385 -6.6813,17.26012 -20.044,25.61179 -13.3627,8.35167 -33.6851,8.35167 z m 11.1356,-42.03674 q 8.9084,0 15.8682,-4.17583 7.2381,-4.17584 11.4139,-12.24912 4.1758,-8.35167 4.1758,-19.76562 0,-11.41395 -4.1758,-19.20884 -4.1758,-8.07328 -11.4139,-12.24912 -6.9598,-4.17583 -15.8682,-4.17583 -9.1869,0 -16.425,4.17583 -6.9597,4.17584 -11.1355,12.24912 -4.1759,7.79489 -4.1759,19.20884 0,11.41395 4.1759,19.76562 4.1758,8.07328 11.1355,12.24912 7.2381,4.17583 16.425,4.17583 z m 33.1283,39.53124 v -25.89018 l 0.2784,-49.83163 -2.7839,-49.83163 V 26.227928 h 52.8939 V 232.79257 Z m 139.2115,2.5055 q -20.6008,0 -37.5826,-9.46522 -16.7033,-9.74362 -26.7253,-27.00374 -10.022,-17.5385 -10.022,-41.75835 0,-23.94145 10.022,-41.20157 10.022,-17.538509 26.7253,-27.003735 16.9818,-9.465226 37.5826,-9.465226 19.4872,0 32.8499,8.35167 13.641,8.35167 20.6007,25.611791 6.9598,17.26012 6.9598,43.70707 0,27.00374 -6.6814,44.26385 -6.6813,17.26012 -20.044,25.61179 -13.3626,8.35167 -33.685,8.35167 z m 11.1355,-42.03674 q 8.9085,0 15.8682,-4.17583 7.2381,-4.17584 11.4139,-12.24912 4.1759,-8.35167 4.1759,-19.76562 0,-11.41395 -4.1759,-19.20884 -4.1758,-8.07328 -11.4139,-12.24912 -6.9597,-4.17583 -15.8682,-4.17583 -9.1868,0 -16.4249,4.17583 -6.9598,4.17584 -11.1356,12.24912 -4.1758,7.79489 -4.1758,19.20884 0,11.41395 4.1758,19.76562 4.1758,8.07328 11.1356,12.24912 7.2381,4.17583 16.4249,4.17583 z m 33.1283,39.53124 v -25.89018 l 0.2784,-49.83163 -2.7839,-49.83163 V 26.227928 h 52.8939 V 232.79257 Z m 99.4019,56.51297 q -11.9708,0 -24.2199,-3.89745 -11.9707,-3.61905 -19.4872,-9.74361 l 18.3737,-37.02574 q 4.7326,4.17584 10.8571,6.40295 6.403,2.5055 12.5275,2.5055 8.6301,0 13.6411,-3.89745 5.011,-3.89744 8.6301,-12.24911 l 6.9597,-17.53851 4.1758,-5.28939 51.2236,-126.667 h 50.3884 l -65.143,157.0114 q -7.7949,19.48723 -18.0953,30.3444 -10.022,11.13556 -22.5495,15.58979 -12.2491,4.45422 -27.2821,4.45422 z m 20.6008,-50.11002 -66.535,-157.28979 h 54.2858 l 48.9965,121.93439 z" /></g></g></svg>';
 
   // Parsed rather than assigned via innerHTML — the "never innerHTML" rule holds
   // even for a static literal, and DOMParser keeps SVG in the right namespace.
   function logoNode() {
     const doc = new DOMParser().parseFromString(LOGO_SVG, 'image/svg+xml');
-    const svg = doc.documentElement;
+    const svg = document.importNode(doc.documentElement, true);
     svg.setAttribute('class', 'pb-logo');
     svg.removeAttribute('width');
     svg.removeAttribute('height');
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'PriceBuddy');
-    return document.importNode(svg, true);
+    // Colours are set here, not in the markup: Firefox applies the page's security policy
+    // to style attributes, so a strict page would leave the logo black.
+    const paths = svg.querySelectorAll('path');
+    paths.forEach((path, index) => {
+      path.style.fill = index === 0 ? 'var(--logo-symbol,#2dd4bf)' : 'var(--logo-text,#030712)';
+    });
+    return svg;
   }
 
   const FIELDS = [
@@ -49,6 +56,10 @@
     { key: 'price', label: 'Price' },
     { key: 'image', label: 'Image' },
   ];
+
+  function fieldLabel(key) {
+    return t(FIELDS.find((field) => field.key === key).label);
+  }
 
   const STRATEGY_TYPES = [
     { value: 'schema_org', label: 'Schema.org' },
@@ -91,6 +102,7 @@
   // doesn't echo back is therefore deleted, so these hold the parts of an
   // existing store the Tune UI doesn't model.
   let currentStoreDomains = null;     // full domain list; the panel only knows one
+  let currentOtherFields = {};        // strategy fields without a row in Tune, eg availability
   let currentStrategyExtras = {};     // per field: prepend/append and anything new
   let apiBase = '';                   // PriceBuddy base URL, for building product links
 
@@ -279,12 +291,19 @@
   function buildDomains() {
     const existing = Array.isArray(currentStoreDomains) ? currentStoreDomains : [];
     const wanted = V.bareDomain(location.host);
-    const known = existing.some((d) => V.bareDomain(d && d.domain) === wanted);
+    // PriceBuddy can match a subdomain to this store, such as hard.rozetka.com.ua to
+    // rozetka.com.ua. Then the subdomain is already covered.
+    const known = existing.some((d) => {
+      const domain = V.bareDomain(d && d.domain);
+      return domain !== '' && (domain === wanted || wanted.endsWith(`.${domain}`));
+    });
     return known ? existing : [...existing, { domain: location.host }];
   }
 
   function buildStorePayload(state) {
-    const strategy = {};
+    // Start with the store's other fields, such as `availability`. The server replaces the
+    // whole strategy, so a field that is not sent is deleted.
+    const strategy = { ...currentOtherFields };
     for (const { key } of FIELDS) {
       const s = state.strategy[key] || { type: 'schema_org', value: '' };
       if (s.type === 'schema_org') {
@@ -321,7 +340,7 @@
   function startPicking(field) {
     picking = field;
     document.body.style.cursor = 'crosshair';
-    setStatus(`Click the ${field} element on the page… (Esc to cancel)`);
+    setStatus(t('Click the {field} element on the page… (Esc to cancel)', { field: fieldLabel(field) }));
     setHidden(true); // hide the panel so it doesn't block clicks
     document.addEventListener('mousemove', onHover, true);
     document.addEventListener('click', onPick, true);
@@ -358,7 +377,7 @@
     if (e.key === 'Escape') {
       e.preventDefault();
       stopPicking();
-      setStatus('Pick cancelled.');
+      setStatus(t('Pick cancelled.'));
     }
   }
 
@@ -379,7 +398,7 @@
     currentState = state;
     tuneMode = 'manual';
     renderContent();
-    setStatus(`Picked ${field}: ${value}`, 'success');
+    setStatus(t('Picked {field}: {value}', { field: fieldLabel(field), value }), 'success');
   }
 
   // ---------------------------------------------------------------------------
@@ -395,7 +414,7 @@
   }
 
   async function resolveTheme() {
-    const stored = await chrome.storage.sync.get(THEME_KEY);
+    const stored = await chrome.storage.local.get(THEME_KEY);
     const pref = stored[THEME_KEY];
     return pref === 'light' || pref === 'dark' ? pref : systemTheme();
   }
@@ -413,7 +432,7 @@
 
   async function toggleTheme() {
     theme = theme === 'dark' ? 'light' : 'dark';
-    await chrome.storage.sync.set({ [THEME_KEY]: theme });
+    await chrome.storage.local.set({ [THEME_KEY]: theme });
     applyTheme();
     const btn = root.getElementById('pb-theme');
     if (btn) {
@@ -531,7 +550,7 @@
       ]);
     }
     return el('div', { className: `pb-thumb pb-thumb-${size} pb-thumb-empty` }, [
-      el('span', { className: 'pb-thumb-label', textContent: 'IMG' }),
+      el('span', { className: 'pb-thumb-label', textContent: t('IMG') }),
     ]);
   }
 
@@ -693,15 +712,15 @@
   // take the server's whole extraction budget and may still come back with
   // nothing — the response says which via `healing.reason`.
   async function onHeal() {
-    setStatus('Asking PriceBuddy to work out the selectors… this can take a while.', 'info');
+    setStatus(t('Asking PriceBuddy to work out the selectors… this can take a while.'), 'info');
     const res = await withProgressNote(
       send({ type: 'pb:meta-extraction', url: location.href, heal: true, timeoutMs: await extractionTimeoutMs() }),
-      'Still working — the AI is reading the page…',
+      t('Still working — the AI is reading the page…'),
       8000,
     );
 
     if (!res.ok) {
-      setStatus(`Error: ${res.error}`, 'error');
+      setStatus(t('Error: {error}', { error: res.error }), 'error');
       return;
     }
 
@@ -710,9 +729,9 @@
     const healing = res.data.healing || {};
     if (healing.applied) {
       const found = FIELDS.filter(({ key }) => detectedField(key, currentState || defaultState()).has).length;
-      setStatus(`AI detection filled in ${found} of ${FIELDS.length} fields. Review, then save.`, 'success');
+      setStatus(t('AI detection filled in {n} of {total} fields. Review, then save.', { n: found, total: FIELDS.length }), 'success');
     } else {
-      setStatus(HEAL_FAILURE_COPY[healing.reason] || 'AI detection produced nothing usable.', 'info');
+      setStatus(t(HEAL_FAILURE_COPY[healing.reason] || 'AI detection produced nothing usable.'), 'info');
     }
     renderContent();
   }
@@ -869,7 +888,7 @@
     if (found.exhausted) {
       return {
         truncated: true,
-        error: `Searched the first ${MAX_PRODUCT_PAGES * PRODUCTS_PER_PAGE} tracked products without finding this page.`,
+        error: t('Searched the first {n} tracked products without finding this page.', { n: MAX_PRODUCT_PAGES * PRODUCTS_PER_PAGE }),
       };
     }
     const matchId = found.id;
@@ -919,6 +938,7 @@
     currentStoreSettings = { scraper_service: 'http' };
     currentStoreDomains = null;
     currentStrategyExtras = {};
+    currentOtherFields = {};
     storeLookupOk = false;
     loaded = { track: false, insights: false, tune: false };
   }
@@ -930,7 +950,7 @@
     lastUrl = location.href;
     resetPageCaches();
     if (root && host && host.style.display !== 'none') {
-      setStatus('Page changed — reloading for this product…', 'info');
+      setStatus(t('Page changed — reloading for this product…'), 'info');
       renderContent();
     }
   }
@@ -960,10 +980,10 @@
 
   function setTab(tab) {
     activeTab = tab;
-    for (const t of ['track', 'insights', 'tune']) {
-      const b = root.getElementById(`pb-tab-${t}`);
+    for (const name of ['track', 'insights', 'tune']) {
+      const b = root.getElementById(`pb-tab-${name}`);
       if (b) {
-        b.classList.toggle('pb-tab-on', t === tab);
+        b.classList.toggle('pb-tab-on', name === tab);
       }
     }
     renderContent();
@@ -983,7 +1003,7 @@
       .then(() => render(box))
       .catch((err) => {
         console.error('PriceBuddy: failed to render the panel.', err);
-        setStatus(`Couldn't render this tab: ${err && err.message ? err.message : err}`, 'error');
+        setStatus(t("Couldn't render this tab: {error}", { error: err && err.message ? err.message : err }), 'error');
       });
   }
 
@@ -999,11 +1019,11 @@
       if (provisional.priceLabel) {
         drawTrack(box, provisional);
       } else {
-        box.append(el('div', { className: 'pb-loading', textContent: 'Reading this page…' }));
+        box.append(el('div', { className: 'pb-loading', textContent: t('Reading this page…') }));
       }
 
       const url = location.href;
-      const [ext, stores] = await Promise.all([withProgressNote(ensureDetected(), SCRAPE_NOTE), lookupStores()]);
+      const [ext, stores] = await Promise.all([withProgressNote(ensureDetected(), t(SCRAPE_NOTE)), lookupStores()]);
       if (url !== location.href) {
         return; // navigated meanwhile; resetPageCaches() has already moved on
       }
@@ -1038,7 +1058,7 @@
     const pill = vm.storePill;
     const priceCard = el('div', { className: 'pb-detect-card' }, [
       el('div', {}, [
-        el('div', { className: 'pb-detect-price', textContent: vm.priceLabel || 'No price found' }),
+        el('div', { className: 'pb-detect-price', textContent: vm.priceLabel || t('No price found') }),
         el('div', { className: 'pb-detect-sub', textContent: vm.priceSub }),
       ]),
       el('span', { className: 'pb-spacer' }),
@@ -1066,27 +1086,27 @@
     const alreadyTracked = !!insightsVM && !insightsVM.error;
     const trackBtn = window.PBAttach.splitButton({
       el,
-      label: alreadyTracked ? 'Track again as a new product' : 'Track this product',
+      label: alreadyTracked ? t('Track again as a new product') : t('Track this product'),
       icon: alreadyTracked ? '⧉' : '+',
       variant: alreadyTracked ? 'pb-btn-soft' : 'pb-btn-primary',
       onPrimary: onTrack,
       items: [
-        { label: 'Add to existing product', onSelect: () => { attachOpen = true; renderContent(); } },
+        { label: t('Add to existing product'), onSelect: () => { attachOpen = true; renderContent(); } },
       ],
     });
 
     if (alreadyTracked) {
       const seeInsights = el('button', {
         className: 'pb-btn pb-btn-primary pb-btn-block',
-        textContent: 'View insights →',
+        textContent: t('View insights →'),
       });
       seeInsights.addEventListener('click', () => setTab('insights'));
       box.append(el('div', { className: 'pb-track-actions' }, [seeInsights]));
     }
 
     const secondary = el('div', { className: 'pb-row2' }, [
-      buttonTo('Add another store', () => { tuneMode = 'manual'; setTab('tune'); }),
-      buttonTo('Scrape settings', () => setTab('tune')),
+      buttonTo(t('Add another store'), () => { tuneMode = 'manual'; setTab('tune'); }),
+      buttonTo(t('Scrape settings'), () => setTab('tune')),
     ]);
 
     box.append(el('div', { className: 'pb-track-actions' }, [trackBtn, secondary]));
@@ -1094,7 +1114,7 @@
     if (alreadyTracked) {
       box.append(el('div', {
         className: 'pb-inline-note',
-        textContent: 'This page is already tracked in PriceBuddy.',
+        textContent: t('This page is already tracked in PriceBuddy.'),
       }));
     }
   }
@@ -1115,7 +1135,7 @@
     setStatus(pending, 'info');
     const res = await send({ type: 'pb:create-product', payload });
     if (!res.ok) {
-      setStatus(res.status === 403 ? TOKEN_TOO_NARROW : `Error: ${res.error}`, 'error');
+      setStatus(res.status === 403 ? t(TOKEN_TOO_NARROW) : t('Error: {error}', { error: res.error }), 'error');
       return false;
     }
     const product = res.data && res.data.data ? res.data.data : res.data;
@@ -1130,15 +1150,15 @@
   }
 
   async function onTrack() {
-    setStatus('Adding to PriceBuddy…', 'info');
+    setStatus(t('Adding to PriceBuddy…'), 'info');
     const ext = await ensureDetected();
     const title = (ext && !ext.error && ext.title) || document.title || location.host;
     const payload = { title, url: location.href };
     if (ext && !ext.error && ext.image) {
       payload.image = ext.image;
     }
-    return submitProduct(payload, 'Adding to PriceBuddy…', (product) => (
-      `Tracking "${product.title || title}" (product #${product.id}).`
+    return submitProduct(payload, t('Adding to PriceBuddy…'), (product) => (
+      t('Tracking "{title}" (product #{id}).', { title: product.title || title, id: product.id })
     ));
   }
 
@@ -1147,8 +1167,8 @@
   function onAttach(option) {
     return submitProduct(
       { title: option.title, url: location.href, product_id: option.id },
-      `Adding this page to "${option.title}"…`,
-      (product) => `Added this page to "${product.title || option.title}" (product #${product.id}).`,
+      t('Adding this page to "{title}"…', { title: option.title }),
+      (product) => t('Added this page to "{title}" (product #{id}).', { title: product.title || option.title, id: product.id }),
     );
   }
 
@@ -1164,7 +1184,7 @@
       const serverSearch = !!c.products_filter_search && !searchRejected;
       const note = serverSearch
         ? ''
-        : `Showing your ${V.PRODUCT_PICKER_LIMIT} most recently updated products. Update PriceBuddy to search them all.`;
+        : t('Showing your {n} most recently updated products. Update PriceBuddy to search them all.', { n: V.PRODUCT_PICKER_LIMIT });
 
       if (!serverSearch && recent) {
         return { ok: true, options: V.filterProducts(recent, query), note };
@@ -1179,7 +1199,7 @@
           searchRejected = true; // stale capability — fall back for this session
           return search(query);
         }
-        return { ok: false, error: res.status === 403 ? TOKEN_TOO_NARROW : res.error, note };
+        return { ok: false, error: res.status === 403 ? t(TOKEN_TOO_NARROW) : res.error, note };
       }
 
       const options = V.productOptions(res.data && res.data.data);
@@ -1197,7 +1217,7 @@
 
   async function renderInsights(box) {
     if (!loaded.insights) {
-      box.append(el('div', { className: 'pb-loading', textContent: 'Loading insights…' }));
+      box.append(el('div', { className: 'pb-loading', textContent: t('Loading insights…') }));
       insightsVM = await loadInsights();
       loaded.insights = true;
       if (activeTab === 'insights') {
@@ -1211,23 +1231,23 @@
       // would invite the user to track a duplicate.
       box.append(emptyState(
         '⌕',
-        'Too many products to search',
-        `${insightsVM.error} It may still be tracked — check in PriceBuddy before tracking it again.`,
+        t('Too many products to search'),
+        t('{error} It may still be tracked — check in PriceBuddy before tracking it again.', { error: insightsVM.error }),
       ));
       return;
     }
 
     if (insightsVM && insightsVM.error) {
       const msg = insightsVM.status === 403
-        ? 'Token lacks product access. Use an "all access" token to see insights.'
-        : `Couldn't load insights: ${insightsVM.error}`;
-      box.append(emptyState('⚠', 'Insights unavailable', msg));
+        ? t('Token lacks product access. Use an "all access" token to see insights.')
+        : t("Couldn't load insights: {error}", { error: insightsVM.error });
+      box.append(emptyState('⚠', t('Insights unavailable'), msg));
       return;
     }
 
     if (!insightsVM) {
-      const empty = emptyState('☆', 'Not tracked yet', "This page isn't tracked in PriceBuddy. Track it to unlock price history and store comparison.");
-      const cta = el('button', { className: 'pb-btn pb-btn-primary pb-btn-block', textContent: 'Go to Track' });
+      const empty = emptyState('☆', t('Not tracked yet'), t("This page isn't tracked in PriceBuddy. Track it to unlock price history and store comparison."));
+      const cta = el('button', { className: 'pb-btn pb-btn-primary pb-btn-block', textContent: t('Go to Track') });
       cta.addEventListener('click', () => setTab('track'));
       empty.append(cta);
       box.append(empty);
@@ -1243,7 +1263,7 @@
         el('div', { className: 'pb-ins-title', textContent: vm.title }),
         el('div', {
           className: 'pb-ins-sub',
-          textContent: [`${vm.storeCount} store${vm.storeCount === 1 ? '' : 's'}`, vm.trackedFor].filter(Boolean).join(' · '),
+          textContent: [plural(vm.storeCount, '{n} store', '{n} stores'), vm.trackedFor].filter(Boolean).join(' · '),
         }),
       ]),
     ]));
@@ -1261,7 +1281,7 @@
       if (vm.verdict.lowConfidence) {
         card.append(el('div', { className: 'pb-verdict-caveat' }, [
           el('span', { textContent: '⌾ ' }),
-          el('span', { textContent: 'Based on limited price history so far.' }),
+          el('span', { textContent: t('Based on limited price history so far.') }),
         ]));
       }
       if (vm.verdict.cta && safeUrl(vm.verdict.cta.url)) {
@@ -1277,22 +1297,22 @@
       const hereCard = el('div', { className: 'pb-here-card' });
       hereCard.append(el('div', { className: 'pb-here-head' }, [
         el('span', { className: 'pb-here-dot' }),
-        el('span', { className: 'pb-here-label', textContent: "YOU'RE HERE" }),
+        el('span', { className: 'pb-here-label', textContent: t("YOU'RE HERE") }),
         el('span', { className: 'pb-spacer' }),
         el('span', { className: 'pb-here-store', textContent: vm.here.store }),
       ]));
       hereCard.append(el('div', { className: 'pb-here-priceline' }, [
         el('span', { className: 'pb-here-price', textContent: vm.here.priceLabel }),
-        el('span', { className: 'pb-here-sub', textContent: 'current price' }),
+        el('span', { className: 'pb-here-sub', textContent: t('current price') }),
       ]));
       if (vm.hereSpark) {
         hereCard.append(sparkSvg(vm.hereSpark, 'var(--muted)'));
       }
       if (vm.hereStats) {
         hereCard.append(el('div', { className: 'pb-here-stats' }, [
-          chip('Min', vm.hereStats.min),
-          chip('Avg', vm.hereStats.avg),
-          chip('Max', vm.hereStats.max),
+          chip(t('Min'), vm.hereStats.min),
+          chip(t('Avg'), vm.hereStats.avg),
+          chip(t('Max'), vm.hereStats.max),
         ]));
       }
       box.append(hereCard);
@@ -1308,7 +1328,7 @@
           el('span', { className: `pb-store-price ${r.isBest ? 'pb-best-text' : ''}`, textContent: r.priceLabel }),
           el('span', { className: `pb-store-name ${r.isBest ? 'pb-best-text' : ''}`, textContent: `@${r.store}` }),
           el('span', { className: 'pb-spacer' }),
-          r.isBest ? el('span', { className: 'pb-badge pb-badge-best', textContent: 'BEST' }) : null,
+          r.isBest ? el('span', { className: 'pb-badge pb-badge-best', textContent: t('BEST') }) : null,
         ]);
         if (safeUrl(r.url)) {
           row.classList.add('pb-store-link');
@@ -1323,9 +1343,9 @@
     // as the "you're here" chips above, so showing both is just noise.
     if (vm.allStats && vm.storeCount > 1) {
       box.append(el('div', { className: 'pb-allstats' }, [
-        allStat('All min', vm.allStats.min),
-        allStat('All avg', vm.allStats.avg),
-        allStat('All max', vm.allStats.max),
+        allStat(t('All min'), vm.allStats.min),
+        allStat(t('All avg'), vm.allStats.avg),
+        allStat(t('All max'), vm.allStats.max),
       ]));
     }
 
@@ -1335,7 +1355,7 @@
     if (productHref) {
       box.append(el('a', {
         className: 'pb-open-link',
-        textContent: 'Open in PriceBuddy →',
+        textContent: t('Open in PriceBuddy →'),
         href: productHref,
         target: '_blank',
         rel: 'noopener noreferrer',
@@ -1395,10 +1415,10 @@
 
   async function renderTune(box) {
     if (!loaded.tune) {
-      box.append(el('div', { className: 'pb-loading', textContent: 'Checking store…' }));
+      box.append(el('div', { className: 'pb-loading', textContent: t('Checking store…') }));
       currentState = await loadState();
       await prepareStoreForTune(currentState);
-      await withProgressNote(ensureDetected(), SCRAPE_NOTE);
+      await withProgressNote(ensureDetected(), t(SCRAPE_NOTE));
       loaded.tune = true;
       if (activeTab === 'tune') {
         renderContent();
@@ -1410,7 +1430,7 @@
 
     // Header: title + domain pill.
     box.append(el('div', { className: 'pb-tune-head' }, [
-      el('span', { className: 'pb-tune-title', textContent: 'Scrape strategy' }),
+      el('span', { className: 'pb-tune-title', textContent: t('Scrape strategy') }),
       el('span', { className: 'pb-spacer' }),
       el('span', { className: 'pb-pill pb-pill-neutral' }, [
         el('span', { className: 'pb-domain-dot' }),
@@ -1421,7 +1441,7 @@
     // Store name. Editable because it's permanent and shared by every product on
     // the domain — and because when a store already exists this renames it.
     const nameRow = el('div', { className: 'pb-storename' }, [
-      el('label', { className: 'pb-field-tag', htmlFor: 'pb-store-name', textContent: 'Store name' }),
+      el('label', { className: 'pb-field-tag', htmlFor: 'pb-store-name', textContent: t('Store name') }),
     ]);
     const nameInput = el('input', {
       id: 'pb-store-name',
@@ -1448,12 +1468,17 @@
     // to diagnose from inside the panel.
     const current = state.scraperService || DEFAULT_SCRAPER_SERVICE;
     const scraperRow = el('div', { className: 'pb-storename' }, [
-      el('label', { className: 'pb-field-tag', htmlFor: 'pb-scraper', textContent: 'Fetched with' }),
+      el('label', { className: 'pb-field-tag', htmlFor: 'pb-scraper', textContent: t('Fetched with') }),
     ]);
     const scraperWrap = el('div', { className: 'pb-select-wrap pb-select-wide' });
     const scraperSel = el('select', { id: 'pb-scraper', className: 'pb-select' });
-    for (const svc of SCRAPER_SERVICES) {
-      const opt = el('option', { value: svc.value, textContent: svc.label });
+    // A store can use a scraper provider, which the panel does not know. Show it as it is
+    // instead of showing HTTP, which would be wrong.
+    const services = SCRAPER_SERVICES.some((x) => x.value === current)
+      ? SCRAPER_SERVICES
+      : [{ value: current, label: current, hint: 'Set in PriceBuddy for this store.' }, ...SCRAPER_SERVICES];
+    for (const svc of services) {
+      const opt = el('option', { value: svc.value, textContent: t(svc.label) });
       if (svc.value === current) {
         opt.selected = true;
       }
@@ -1462,7 +1487,7 @@
     scraperWrap.append(scraperSel, el('span', { className: 'pb-select-caret', textContent: '▾' }));
     const scraperHint = el('div', {
       className: 'pb-hint',
-      textContent: (SCRAPER_SERVICES.find((x) => x.value === current) || SCRAPER_SERVICES[0]).hint,
+      textContent: t(services.find((x) => x.value === current).hint),
     });
     scraperSel.addEventListener('change', async () => {
       state.scraperService = scraperSel.value;
@@ -1473,14 +1498,14 @@
       testResult = null;
       forgetDetection();
       renderContent();
-      setStatus('Fetch method changed — run “Test all” to check it.', 'info');
+      setStatus(t('Fetch method changed — run “Test all” to check it.'), 'info');
     });
     scraperRow.append(scraperWrap, scraperHint);
     box.append(scraperRow);
 
     // Sub-tabs.
     const sub = el('div', { className: 'pb-subtabs' });
-    sub.append(subTab('Auto-detect', 'auto'), subTab('Manual override', 'manual'));
+    sub.append(subTab(t('Auto-detect'), 'auto'), subTab(t('Manual override'), 'manual'));
     box.append(sub);
 
     if (tuneMode === 'auto') {
@@ -1495,10 +1520,10 @@
       id: 'pb-save-btn',
       className: `pb-btn pb-btn-primary pb-btn-grow ${storeLookupOk ? '' : 'pb-btn-blocked'}`,
       textContent: saveButtonLabel(state),
-      title: storeLookupOk ? '' : "Store lookup failed — saving is blocked so it can't overwrite a working config",
+      title: storeLookupOk ? '' : t("Store lookup failed — saving is blocked so it can't overwrite a working config"),
     });
     saveBtn.addEventListener('click', onSaveStore);
-    const testBtn = el('button', { className: 'pb-btn pb-btn-soft', textContent: 'Test all' });
+    const testBtn = el('button', { className: 'pb-btn pb-btn-soft', textContent: t('Test all') });
     testBtn.addEventListener('click', onTestAll);
     footer.append(saveBtn, testBtn);
     box.append(footer);
@@ -1506,7 +1531,7 @@
 
   function saveButtonLabel(state) {
     const name = (state.storeName || '').trim() || V.bareDomain(location.host);
-    return `${currentStoreId ? 'Update' : 'Save to'} ${name}`;
+    return currentStoreId ? t('Update {name}', { name }) : t('Save to {name}', { name });
   }
 
   function subTab(label, mode) {
@@ -1520,10 +1545,10 @@
     const value = detected && !detected.error ? detected[key] : null;
     const strat = detected && !detected.error && detected.store && detected.store.scrape_settings ? detected.store.scrape_settings[key] : null;
     const type = (strat && strat.type) || (state.strategy[key] && state.strategy[key].type) || 'schema_org';
-    const label = (STRATEGY_TYPES.find((t) => t.value === type) || { label: type }).label;
+    const label = t((STRATEGY_TYPES.find((x) => x.value === type) || { label: type }).label);
     const has = value !== null && value !== undefined && value !== '';
     return {
-      value: has ? String(value) : 'not found',
+      value: has ? String(value) : t('not found'),
       src: label,
       conf: !has ? 'low' : (type === 'schema_org' ? 'high' : 'med'),
       has,
@@ -1535,17 +1560,17 @@
     const found = FIELDS.filter(({ key }) => detectedField(key, state).has).length;
     wrap.append(el('div', { className: `pb-callout ${found === FIELDS.length ? 'pb-callout-good' : 'pb-callout-warn'}` }, [
       el('span', { className: 'pb-callout-icon', textContent: found === FIELDS.length ? '✓' : '⌾' }),
-      el('span', { className: 'pb-callout-text', textContent: `${found} of ${FIELDS.length} fields detected automatically` }),
+      el('span', { className: 'pb-callout-text', textContent: t('{n} of {total} fields detected automatically', { n: found, total: FIELDS.length }) }),
     ]));
 
     for (const { key, label } of FIELDS) {
       const d = detectedField(key, state);
       const confColor = d.conf === 'high' ? 'var(--teal)' : (d.conf === 'med' ? 'var(--amber)' : 'var(--red)');
-      const confLabel = d.conf === 'high' ? 'high confidence' : (d.conf === 'med' ? 'medium' : 'not found');
-      const editBtn = el('button', { className: 'pb-edit-btn', textContent: 'Edit' });
+      const confLabel = d.conf === 'high' ? t('high confidence') : (d.conf === 'med' ? t('medium') : t('not found'));
+      const editBtn = el('button', { className: 'pb-edit-btn', textContent: t('Edit') });
       editBtn.addEventListener('click', () => { tuneMode = 'manual'; renderContent(); });
       wrap.append(el('div', { className: 'pb-auto-field' }, [
-        el('span', { className: 'pb-field-tag', textContent: label }),
+        el('span', { className: 'pb-field-tag', textContent: t(label) }),
         el('div', { className: 'pb-auto-meta' }, [
           el('div', { className: `pb-auto-value ${d.has ? '' : 'pb-miss'}`, textContent: d.value }),
           el('div', { className: 'pb-auto-src' }, [
@@ -1567,8 +1592,8 @@
     if (found < FIELDS.length) {
       const healBtn = el('button', {
         className: 'pb-btn pb-btn-soft pb-btn-block pb-heal-btn',
-        textContent: '✦ Try AI detection',
-        title: 'Ask your PriceBuddy instance to work out the selectors. Slower, and may still find nothing.',
+        textContent: t('✦ Try AI detection'),
+        title: t('Ask your PriceBuddy instance to work out the selectors. Slower, and may still find nothing.'),
       });
       healBtn.addEventListener('click', onHeal);
       wrap.append(healBtn);
@@ -1587,12 +1612,12 @@
       const card = el('div', { className: 'pb-manual-field' });
 
       const headRow = el('div', { className: 'pb-manual-head' }, [
-        el('span', { className: 'pb-field-tag', textContent: label }),
+        el('span', { className: 'pb-field-tag', textContent: t(label) }),
         el('span', { className: 'pb-spacer' }),
       ]);
       const pickBtn = el('button', {
         className: `pb-pick-btn ${picking === key ? 'pb-pick-on' : ''}`,
-        textContent: '◎ Pick on page',
+        textContent: t('◎ Pick on page'),
       });
       pickBtn.addEventListener('click', () => startPicking(key));
       headRow.append(pickBtn);
@@ -1601,9 +1626,9 @@
       const controls = el('div', { className: 'pb-manual-controls' });
       const typeWrap = el('div', { className: 'pb-select-wrap' });
       const typeSel = el('select', { className: 'pb-select' });
-      for (const t of STRATEGY_TYPES) {
-        const opt = el('option', { value: t.value, textContent: t.label });
-        if (t.value === s.type) {
+      for (const strategy of STRATEGY_TYPES) {
+        const opt = el('option', { value: strategy.value, textContent: t(strategy.label) });
+        if (strategy.value === s.type) {
           opt.selected = true;
         }
         typeSel.append(opt);
@@ -1614,7 +1639,7 @@
         type: 'text',
         className: 'pb-input pb-mono',
         value: s.value || '',
-        placeholder: s.type === 'schema_org' ? 'no value needed' : 'selector or pattern',
+        placeholder: s.type === 'schema_org' ? t('no value needed') : t('selector or pattern'),
         spellcheck: false,
       });
       valInput.disabled = s.type === 'schema_org';
@@ -1622,7 +1647,7 @@
       typeSel.addEventListener('change', async () => {
         s.type = typeSel.value;
         valInput.disabled = s.type === 'schema_org';
-        valInput.placeholder = s.type === 'schema_org' ? 'no value needed' : 'selector or pattern';
+        valInput.placeholder = s.type === 'schema_org' ? t('no value needed') : t('selector or pattern');
         if (s.type === 'schema_org') {
           s.value = '';
           valInput.value = '';
@@ -1643,8 +1668,8 @@
       // result so switching sub-tabs or re-rendering doesn't discard it.
       card.append(el('div', { id: `pb-match-${key}`, className: 'pb-match pb-match-idle' }, [
         el('span', { className: 'pb-match-icon', textContent: '·' }),
-        el('span', { className: 'pb-match-tag', textContent: 'not tested' }),
-        el('span', { className: 'pb-match-text pb-mono', textContent: 'Run “Test all” to preview' }),
+        el('span', { className: 'pb-match-tag', textContent: t('not tested') }),
+        el('span', { className: 'pb-match-text pb-mono', textContent: t('Run “Test all” to preview') }),
       ]));
 
       wrap.append(card);
@@ -1668,14 +1693,14 @@
     row.innerHTML = '';
     row.append(
       el('span', { className: 'pb-match-icon', textContent: ok ? '✓' : '✕' }),
-      el('span', { className: 'pb-match-tag', textContent: ok ? 'matched' : 'no match' }),
-      el('span', { className: 'pb-match-text pb-mono', textContent: ok ? String(value) : 'refine your selector' }),
+      el('span', { className: 'pb-match-tag', textContent: ok ? t('matched') : t('no match') }),
+      el('span', { className: 'pb-match-text pb-mono', textContent: ok ? String(value) : t('refine your selector') }),
     );
   }
 
   async function onTestAll() {
     const state = currentState || (await loadState());
-    setStatus('Testing selectors against the live page…', 'info');
+    setStatus(t('Testing selectors against the live page…'), 'info');
     const res = await withProgressNote(
       send({
         type: 'pb:meta-extraction',
@@ -1683,10 +1708,10 @@
         store: buildStorePayload(state),
         timeoutMs: await extractionTimeoutMs(),
       }),
-      'Still testing — PriceBuddy is scraping the page live…',
+      t('Still testing — PriceBuddy is scraping the page live…'),
     );
     if (!res.ok) {
-      setStatus(`Error: ${res.error}`, 'error');
+      setStatus(t('Error: {error}', { error: res.error }), 'error');
       return;
     }
     // Kept separate from `detected`: this is the *draft* strategy's result, and
@@ -1702,7 +1727,7 @@
       }
       setMatch(key, ok, v);
     }
-    setStatus(`${hits} of ${FIELDS.length} fields resolved.`, hits === FIELDS.length ? 'success' : 'info');
+    setStatus(t('{n} of {total} fields resolved.', { n: hits, total: FIELDS.length }), hits === FIELDS.length ? 'success' : 'info');
   }
 
   // Re-run the store lookup after it failed, so a transient network/token problem
@@ -1712,18 +1737,18 @@
     if (!status || status.querySelector('.pb-retry')) {
       return;
     }
-    const btn = el('button', { className: 'pb-retry', textContent: 'Retry lookup' });
+    const btn = el('button', { className: 'pb-retry', textContent: t('Retry lookup') });
     btn.addEventListener('click', async () => {
-      setStatus('Checking store…', 'info');
+      setStatus(t('Checking store…'), 'info');
       const state = currentState || (await loadState());
       await prepareStoreForTune(state);
       currentState = state;
       if (storeLookupOk) {
         loaded.tune = true;
         renderContent();
-        setStatus('Store config loaded — safe to save now.', 'success');
+        setStatus(t('Store config loaded — safe to save now.'), 'success');
       } else {
-        setStatus('Still no answer from PriceBuddy. Check your connection and token in settings.', 'error');
+        setStatus(t('Still no answer from PriceBuddy. Check your connection and token in settings.'), 'error');
         showRetryLookup();
       }
     });
@@ -1757,6 +1782,9 @@
       }
       currentStoreDomains = Array.isArray(existing.domains) ? existing.domains : null;
       const strat = existing.scrape_strategy || {};
+      currentOtherFields = Object.fromEntries(
+        Object.entries(strat).filter(([name]) => !FIELDS.some(({ key }) => key === name)),
+      );
       currentStrategyExtras = {};
       for (const { key } of FIELDS) {
         const d = strat[key];
@@ -1774,6 +1802,7 @@
       currentStoreId = null;
       currentStoreSettings = { scraper_service: 'http' };
       currentStoreDomains = null;
+      currentOtherFields = {};
       currentStrategyExtras = {};
     }
   }
@@ -1784,8 +1813,7 @@
     // defaults. Refuse instead, and offer to retry the lookup.
     if (!storeLookupOk) {
       setStatus(
-        "Can't save yet — PriceBuddy didn't return the existing store for this domain, "
-        + 'so saving now could overwrite a working scrape strategy. Press “Retry lookup”.',
+        t("Can't save yet — PriceBuddy didn't return the existing store for this domain, so saving now could overwrite a working scrape strategy. Press “Retry lookup”."),
         'error',
       );
       showRetryLookup();
@@ -1796,15 +1824,15 @@
     const payload = buildStorePayload(state);
 
     if (currentStoreId) {
-      setStatus('Updating store…', 'info');
+      setStatus(t('Updating store…'), 'info');
       const res = await send({ type: 'pb:update-store', id: currentStoreId, payload });
       if (!res.ok) {
         setStatus(res.status === 403
-          ? 'Token lacks store access. Create an "all access" token to manage stores.'
-          : `Error: ${res.error}`, 'error');
+          ? t('Token lacks store access. Create an "all access" token to manage stores.')
+          : t('Error: {error}', { error: res.error }), 'error');
         return;
       }
-      setStatus(`Updated ${state.storeName || `store #${currentStoreId}`}.`, 'success');
+      setStatus(t('Updated {name}.', { name: state.storeName || t('store #{id}', { id: currentStoreId }) }), 'success');
       return;
     }
 
@@ -1815,19 +1843,18 @@
     const hiddenStoreId = V.existingStoreId(detected);
     if (hiddenStoreId != null) {
       setStatus(
-        `PriceBuddy already has a store for this domain (#${hiddenStoreId}), but its API won't return it to this token, `
-        + 'so it can\'t be updated from here. Edit it in PriceBuddy instead — adding another store would be ignored.',
+        t("PriceBuddy already has a store for this domain (#{id}), but its API won't return it to this token, so it can't be updated from here. Edit it in PriceBuddy instead — adding another store would be ignored.", { id: hiddenStoreId }),
         'error',
       );
       return;
     }
 
-    setStatus('Adding store…', 'info');
+    setStatus(t('Adding store…'), 'info');
     const res = await send({ type: 'pb:create-store', payload });
     if (!res.ok) {
       setStatus(res.status === 403
-        ? 'Token lacks store access. Create an "all access" token to manage stores.'
-        : `Error: ${res.error}`, 'error');
+        ? t('Token lacks store access. Create an "all access" token to manage stores.')
+        : t('Error: {error}', { error: res.error }), 'error');
       return;
     }
     const store = (res.data && res.data.data) || res.data;
@@ -1839,7 +1866,7 @@
         btn.textContent = saveButtonLabel(state);
       }
     }
-    setStatus(`Store added${currentStoreId ? ` (#${currentStoreId})` : ''}.`, 'success');
+    setStatus(currentStoreId ? t('Store added (#{id}).', { id: currentStoreId }) : t('Store added.'), 'success');
   }
 
   // ---------------------------------------------------------------------------
@@ -1857,6 +1884,8 @@
     style.textContent = PANEL_CSS + window.PBAttach.CSS;
     root.append(style);
 
+    // After `host` is set, so a second click cannot build a second panel.
+    await window.PBI18n.loadLanguage();
     theme = await resolveTheme();
 
     const panel = el('div', { className: 'pb-panel' });
@@ -1866,9 +1895,9 @@
       logoNode(),
       el('span', { className: 'pb-spacer' }),
     ]);
-    const themeBtn = el('button', { id: 'pb-theme', className: 'pb-icon-btn', textContent: theme === 'dark' ? '☀' : '☾', title: 'Toggle theme' });
+    const themeBtn = el('button', { id: 'pb-theme', className: 'pb-icon-btn', textContent: theme === 'dark' ? '☀' : '☾', title: t('Toggle theme') });
     themeBtn.addEventListener('click', toggleTheme);
-    const closeBtn = el('button', { className: 'pb-icon-btn pb-close', textContent: '×', title: 'Close' });
+    const closeBtn = el('button', { className: 'pb-icon-btn pb-close', textContent: '×', title: t('Close') });
     closeBtn.addEventListener('click', () => setHidden(true));
     header.append(themeBtn, closeBtn);
     panel.append(header);
@@ -1878,9 +1907,9 @@
     const settings = await send({ type: 'pb:get-settings' });
     if (!settings.ok || !settings.data || !settings.data.configured) {
       const setup = el('div', { className: 'pb-setup' }, [
-        el('p', { className: 'pb-setup-text', textContent: 'Connect this extension to your PriceBuddy instance to get started.' }),
+        el('p', { className: 'pb-setup-text', textContent: t('Connect this extension to your PriceBuddy instance to get started.') }),
       ]);
-      const btn = el('button', { className: 'pb-btn pb-btn-primary pb-btn-block', textContent: 'Open settings' });
+      const btn = el('button', { className: 'pb-btn pb-btn-primary pb-btn-block', textContent: t('Open settings') });
       btn.addEventListener('click', () => send({ type: 'pb:open-options' }));
       setup.append(btn);
       panel.append(setup);
@@ -1893,7 +1922,7 @@
 
     // Tab bar.
     const tabs = el('div', { className: 'pb-tabs' });
-    tabs.append(segBtn('pb-tab-track', 'Track', 'track'), segBtn('pb-tab-insights', 'Insights', 'insights'), segBtn('pb-tab-tune', 'Tune', 'tune'));
+    tabs.append(segBtn('pb-tab-track', t('Track'), 'track'), segBtn('pb-tab-insights', t('Insights'), 'insights'), segBtn('pb-tab-tune', t('Tune'), 'tune'));
     panel.append(tabs);
 
     // Status lives outside the content container so renderContent() clearing the
@@ -1916,10 +1945,10 @@
     insightsVM = await loadInsights();
     loaded.insights = true;
     activeTab = insightsVM && !insightsVM.error ? 'insights' : 'track';
-    for (const t of ['track', 'insights', 'tune']) {
-      const b = root.getElementById(`pb-tab-${t}`);
+    for (const name of ['track', 'insights', 'tune']) {
+      const b = root.getElementById(`pb-tab-${name}`);
       if (b) {
-        b.classList.toggle('pb-tab-on', t === activeTab);
+        b.classList.toggle('pb-tab-on', name === activeTab);
       }
     }
     renderContent();
@@ -2111,7 +2140,7 @@
     .pb-pick-on { background: var(--teal); color: var(--onTeal); border-color: var(--teal); }
     .pb-manual-controls { display: flex; gap: 7px; align-items: stretch; }
     .pb-select-wrap { position: relative; flex: none; }
-    .pb-select { appearance: none; padding: 8px 26px 8px 10px; border-radius: 9px; background: var(--chip); border: 1px solid var(--line); color: var(--text); font: 600 11px/1 system-ui, sans-serif; cursor: pointer; }
+    .pb-select { appearance: none; padding: 8px 26px 8px 10px; border-radius: 9px; background: var(--chip); border: 1px solid var(--line); color: var(--text); font: 600 11px/1.3 system-ui, sans-serif; cursor: pointer; }
     .pb-select-caret { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--faint); font-size: 9px; }
     .pb-input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 9px; background: var(--input); border: 1px solid var(--line); color: var(--text); font-size: 11.5px; outline: none; }
     .pb-input:disabled { opacity: .45; }

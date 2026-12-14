@@ -1,4 +1,27 @@
-# PriceBuddy Browser Extensions
+# PriceBuddy Companion для Firefox
+
+Неофіційна версія розширення [PriceBuddy Companion](https://github.com/jez500/pricebuddy-browser-extensions)
+для Firefox 140 і новіших версій, з українським інтерфейсом. Потрібен власний сервер
+[PriceBuddy](https://github.com/MerlinovaBoroda/pricebuddy-ua).
+
+[Встановлення](docs/install-uk.md) · [Приватність](PRIVACY.md)
+
+## Differences from the original
+
+- Runs in Firefox 140 or newer. This version is not for Chrome.
+- Ukrainian and English texts; the language is in the settings.
+- Works with a server on a plain `http://` address.
+- Keeps the API key in this browser only. The original syncs it to the browser account.
+- Keeps the store's other rules, such as stock, when you save a store in **Tune**.
+- Shows prices in hryvnia as `4 999,00 ₴`.
+
+Branches: `main` mirrors the original, `firefox` has this version.
+
+---
+
+The text below comes from the original and describes the features.
+
+## PriceBuddy Browser Extensions
 
 Browser extensions that act as companion clients for a self-hosted
 [PriceBuddy](https://github.com/jez500/pricebuddy) instance.
@@ -81,16 +104,7 @@ Drafts are saved per-domain as you type, so work survives a reload.
 
 ## Install
 
-Install [PriceBuddy Companion](https://chromewebstore.google.com/detail/pricebuddy-companion/khmeibbaaegidkjlkbckgnhfgpgfgnoe)
-from the Chrome Web Store. It works in Chrome, Edge and other Chromium browsers.
-
-There is also a [user guide](https://pricebuddy.jez.me/browser-extension.html) in the PriceBuddy docs.
-
-### Developer / unpacked
-
-1. Open `chrome://extensions`.
-2. Enable **Developer mode** (top right).
-3. **Load unpacked** → select `chrome/`.
+See [docs/install-uk.md](docs/install-uk.md).
 
 ## Configure
 
@@ -154,7 +168,7 @@ See [`PRIVACY.md`](PRIVACY.md) for what is stored and what is sent where.
 ## Repository layout
 
 ```
-chrome/            The Chrome (MV3) extension
+chrome/            The Firefox (MV3) extension; the folder keeps its name to merge upstream changes
   manifest.json
   src/
     background.js    Service worker: API proxy, permissions, panel toggle
@@ -164,10 +178,8 @@ chrome/            The Chrome (MV3) extension
   images/          PriceBuddy wordmark (from the app repo)
   test/            node --test unit tests for the view-models
 assets/            Store screenshot + screencast (not shipped in the extension)
-.github/workflows/ ci.yml (every push) and publish.yml (store release, run by hand)
-CLAUDE.md          Working notes for AI coding agents
+.github/workflows/ ci.yml (every push)
 PRIVACY.md         Privacy policy
-PUBLISHING.md      Chrome Web Store submission + GitHub Actions release guide
 TODO.md            Prioritised backlog
 LICENSE            MIT
 ```
