@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PriceBuddy Companion UA",
   "short_name": "PriceBuddy",
-  "version": "0.1.1.1",
+  "version": "0.1.1.2",
   "description": "Відстежуйте ціни з будь-якої сторінки товару у власному PriceBuddy.",
   "homepage_url": "https://github.com/MerlinovaBoroda/pricebuddy-browser-extensions",
   "permissions": ["storage", "scripting", "activeTab"],

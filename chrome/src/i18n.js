@@ -26,6 +26,7 @@
     'Still reading this page — PriceBuddy is scraping it live…': 'Ще читаємо сторінку: PriceBuddy завантажує її просто зараз…',
     'No price found': 'Ціну не знайдено',
     'tune selectors to detect a price': 'налаштуйте селектори, щоб знайти ціну',
+    'the server explains why below': 'причина вказана нижче',
     'detected on this page': 'знайдено на цій сторінці',
     'last checked · reading the live price…': 'остання перевірка · читаємо поточну ціну…',
     "last checked · couldn't read it live": 'остання перевірка · поточну ціну прочитати не вдалося',

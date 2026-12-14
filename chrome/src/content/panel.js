@@ -1068,6 +1068,9 @@
       ]),
     ]);
     box.append(priceCard);
+    if (vm.problem) {
+      box.append(problemNote(vm.problem));
+    }
 
     if (attachOpen) {
       box.append(window.PBAttach.picker({
@@ -1555,8 +1558,19 @@
     };
   }
 
+  function problemNote(text) {
+    return el('div', { className: 'pb-callout pb-callout-warn' }, [
+      el('span', { className: 'pb-callout-icon', textContent: '⌾' }),
+      el('span', { className: 'pb-callout-text', textContent: text }),
+    ]);
+  }
+
   function renderTuneAuto(box, state) {
     const wrap = el('div', { className: 'pb-tune-body' });
+    const problem = detected && !detected.error && detected.problem;
+    if (problem) {
+      wrap.append(problemNote(problem));
+    }
     const found = FIELDS.filter(({ key }) => detectedField(key, state).has).length;
     wrap.append(el('div', { className: `pb-callout ${found === FIELDS.length ? 'pb-callout-good' : 'pb-callout-warn'}` }, [
       el('span', { className: 'pb-callout-icon', textContent: found === FIELDS.length ? '✓' : '⌾' }),
@@ -1589,7 +1603,8 @@
     // Only worth offering when the plain scrape came up short — if all three
     // resolved there is nothing for the AI to improve, and it's an expensive,
     // best-effort call.
-    if (found < FIELDS.length) {
+    // The server also gives no AI help when it names a problem of the store's provider.
+    if (found < FIELDS.length && !problem) {
       const healBtn = el('button', {
         className: 'pb-btn pb-btn-soft pb-btn-block pb-heal-btn',
         textContent: t('✦ Try AI detection'),

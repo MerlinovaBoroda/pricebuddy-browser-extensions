@@ -89,3 +89,10 @@ test('a product without price history gets no price verdict', () => {
   assert.equal(vm.verdict.headline, 'Not enough data yet');
   assert.equal(vm.verdict.detail, 'Rozetka has the best price right now.');
 });
+
+test('the reason of the server replaces the advice to change selectors', () => {
+  const vm = V.buildTrack({ price: null, problem: 'No such product.' }, [{ id: 1 }], 'rozetka.com.ua');
+  assert.equal(vm.problem, 'No such product.');
+  assert.equal(vm.priceSub, 'the server explains why below');
+  assert.equal(V.buildTrack({ price: 5, problem: null }, [], 'x.ua').problem, null);
+});

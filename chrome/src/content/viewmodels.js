@@ -583,6 +583,9 @@
       ? money(extraction.price, extraction.currency, undefined, extraction.locale)
       : null;
 
+    // The server's reason when the store's provider has no price for this product.
+    const problem = (!liveLabel && extraction && extraction.problem) || null;
+
     let priceSource = null;
     let priceSub = t('tune selectors to detect a price');
     if (liveLabel) {
@@ -595,6 +598,9 @@
         : t("last checked · couldn't read it live");
     } else if (pending) {
       priceSub = t('reading this page…');
+    } else if (problem) {
+      // Selectors cannot help here, so do not suggest them.
+      priceSub = t('the server explains why below');
     }
 
     return {
@@ -604,6 +610,7 @@
       priceLabel: liveLabel || storedLabel,
       priceSource,
       priceSub,
+      problem,
       currency: (extraction && extraction.currency) || null,
       storeCount: stores.count,
       storeFound: stores.found,
